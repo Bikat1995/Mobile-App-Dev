@@ -92,7 +92,12 @@ button{cursor:none;background:none;border:none}
 .dcd{width:100%;height:1px;background:var(--brs);margin-bottom:.75rem;display:block}
 @media(max-width:500px){.dc{display:none}}
 
-.hc{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto}
+.hc{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:3rem}
+.hc-left{flex:1;min-width:0}
+.hc-photo{flex:0 0 clamp(200px,28vw,360px);position:relative;z-index:2}
+.hc-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:4px;display:block;filter:grayscale(12%);}
+.hc-photo::after{content:'';position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px var(--br);pointer-events:none}
+@media(max-width:768px){.hc{flex-direction:column-reverse;gap:2rem}.hc-photo{flex:0 0 auto;width:clamp(140px,55vw,220px);align-self:flex-start}}
 .hlb{font-family:var(--fm);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
 .hlb::before{content:'';display:block;width:24px;height:1px;background:var(--ac)}
 .hn{font-family:var(--fd);font-size:var(--t-hero);font-weight:600;line-height:.9;letter-spacing:-.02em;color:var(--txt);margin-bottom:2rem}
@@ -278,10 +283,15 @@ button{cursor:none;background:none;border:none}
   <div class="hbg" aria-hidden="true"></div>
 
   <div class="hc">
-    <h1 class="hn" id="hname">Bikat<br>Tilahun</h1>
-    <p class="htag">Mobile application developer building scalable systems and intelligent workflows.</p>
-    <div class="hbot">
-      <span class="hloc"><i class="ti ti-map-pin" aria-hidden="true"></i> Addis Ababa Ethiopia</span>
+    <div class="hc-left">
+      <h1 class="hn" id="hname">Bikat<br>Tilahun</h1>
+      <p class="htag">Mobile application developer building scalable systems and intelligent workflows.</p>
+      <div class="hbot">
+        <span class="hloc"><i class="ti ti-map-pin" aria-hidden="true"></i> Addis Ababa Ethiopia</span>
+      </div>
+    </div>
+    <div class="hc-photo">
+      <img src="photo_2026-03-14_08-12-11.jpg" alt="Bikat Tilahun" loading="eager">
     </div>
   </div>
 
@@ -446,6 +456,11 @@ button{cursor:none;background:none;border:none}
         <span class="cp">Phone</span><span class="ch">+251 969 48 52 12</span>
         <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
       </a></li>
+      <li><a href="Bikat_Tilahun_mobile_cv.pdf" class="ci2" target="_blank" rel="noopener noreferrer">
+        <div class="cic"><i class="ti ti-file-cv" aria-hidden="true"></i></div>
+        <span class="cp">Curriculum Vitae</span><span class="ch">View or download my CV</span>
+        <i class="ti ti-download ca" aria-hidden="true"></i>
+      </a></li>
     </ul>
   </div></div>
 </section>
@@ -476,7 +491,7 @@ window.addEventListener('scroll',()=>nav.classList.toggle('vis',window.scrollY>h
 
 /* ── MOBILE NAV ── */
 const mob=document.getElementById('mob'),hbg=document.getElementById('hbg'),mcl=document.getElementById('mcl');
-hbg.addEventListener('click',()=>{mob.classList.add('op');document.body.style.overflow='hidden'});
+hbg.addEventListener('click',()=>{if(mob.classList.contains('op')){closeMob();}else{mob.classList.add('op');document.body.style.overflow='hidden';}});
 function closeMob(){mob.classList.remove('op');document.body.style.overflow=''}
 mcl.addEventListener('click',closeMob);
 mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMob));
