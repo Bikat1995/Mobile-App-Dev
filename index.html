@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bikat Tilahun Developer Addis Ababa</title>
+<meta name="description" content="Mobile Application Developer specializing in scalable applications. Based in Addis Ababa Ethiopia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont/dist/tabler-icons.min.css">
+<style>
+/* ══ PALETTE: Oxidized Copper ══ */
+:root{
+  --bg:#EAE6DE;--bg-s:#F3EFE7;--bg-c:#FAFAF7;
+  --txt:#1A1F1C;--txt2:#485249;--muted:#7A8C85;
+  --ac:#4A7C6F;--wm:#C4A882;
+  --br:rgba(26,31,28,.1);--brs:rgba(26,31,28,.22);
+  --nav:rgba(234,230,222,.92);
+  --code-bg:#1A1F1C;--code-txt:#4A7C6F;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --fm:ui-monospace,'Cascadia Code','Menlo',monospace;
+  --t-hero:clamp(3rem,9vw,8rem);
+  --t-sec:clamp(1.7rem,3.5vw,2.5rem);
+  --eox:cubic-bezier(.16,1,.3,1);
+  --eio:cubic-bezier(.25,.46,.45,.94);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1F1C;--bg-s:#222D28;--bg-c:#1E2721;
+    --txt:#E8E4DC;--txt2:#A8A39A;--muted:#6A7C75;
+    --ac:#5A9A8A;--wm:#D4B896;
+    --br:rgba(232,228,220,.09);--brs:rgba(232,228,220,.2);
+    --nav:rgba(26,31,28,.94);
+    --code-bg:#0E1410;--code-txt:#5A9A8A;
+  }
+}
+[data-theme="dark"]{
+  --bg:#1A1F1C;--bg-s:#222D28;--bg-c:#1E2721;
+  --txt:#E8E4DC;--txt2:#A8A39A;--muted:#6A7C75;
+  --ac:#5A9A8A;--wm:#D4B896;
+  --br:rgba(232,228,220,.09);--brs:rgba(232,228,220,.2);
+  --nav:rgba(26,31,28,.94);
+  --code-bg:#0E1410;--code-txt:#5A9A8A;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);font-size:1rem;color:var(--txt);background:var(--bg);line-height:1.65;overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;transition:background-color 300ms var(--eio),color 300ms var(--eio)}
+@media(hover:none),(pointer:coarse){body{cursor:auto}}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{cursor:none;background:none;border:none}
+@media(hover:none),(pointer:coarse){button,a{cursor:pointer}}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:6px;height:6px;background:var(--ac);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 200ms var(--eio),height 200ms var(--eio),opacity 200ms var(--eio),background-color 300ms var(--eio);will-change:left,top}
+#cur.hv{width:24px;height:24px;opacity:.4}
+@media(hover:none),(pointer:coarse){#cur{display:none}}
+
+/* ── NAV ── */
+#nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.875rem 2rem;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--br);transform:translateY(-110%);transition:transform 450ms var(--eox),background-color 300ms var(--eio)}
+#nav.vis{transform:translateY(0)}
+.nm{font-family:var(--fd);font-size:1rem;font-weight:600;color:var(--ac);letter-spacing:.04em}
+.nl{display:flex;gap:2rem}
+.nl a{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color 180ms var(--eio)}
+.nl a:hover{color:var(--ac)}
+@media(max-width:768px){.nl{display:none}}
+.na{display:flex;align-items:center;gap:.75rem}
+.ib{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--brs);border-radius:3px;color:var(--muted);font-size:.9rem;transition:color 180ms var(--eio),border-color 180ms var(--eio)}
+.ib:hover{color:var(--ac);border-color:var(--ac)}
+#hbg{display:none}
+@media(max-width:768px){#hbg{display:flex}}
+
+/* ── MOBILE OVERLAY ── */
+#mob{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(100%);transition:transform 500ms var(--eox),background-color 300ms var(--eio)}
+#mob.op{transform:translateX(0)}
+.mc{position:absolute;top:1.5rem;right:1.5rem;color:var(--muted);font-size:1.4rem}
+#mob a{font-family:var(--fd);font-size:2.2rem;font-weight:500;color:var(--txt);transition:color 150ms var(--eio)}
+#mob a:hover{color:var(--ac)}
+
+/* ── HERO ── */
+#hero{min-height:100svh;min-height:100vh;padding:2rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background-image:linear-gradient(var(--br) 1px,transparent 1px),linear-gradient(90deg,var(--br) 1px,transparent 1px);background-size:72px 72px;opacity:.6;animation:gd 25s linear infinite;pointer-events:none}
+@keyframes gd{from{background-position:0 0}to{background-position:72px 72px}}
+
+.dc{position:absolute;top:2rem;right:2rem;text-align:right;z-index:2;font-family:var(--fm)}
+.dcb{display:flex;flex-direction:column;gap:.15rem;margin-bottom:.75rem}
+.dcl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.dcv{font-size:.82rem;color:var(--txt);letter-spacing:.04em}
+.dcd{width:100%;height:1px;background:var(--brs);margin-bottom:.75rem;display:block}
+@media(max-width:500px){.dc{display:none}}
+
+.hc{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto}
+.hlb{font-family:var(--fm);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.hlb::before{content:'';display:block;width:24px;height:1px;background:var(--ac)}
+.hn{font-family:var(--fd);font-size:var(--t-hero);font-weight:600;line-height:.9;letter-spacing:-.02em;color:var(--txt);margin-bottom:2rem}
+.htag{font-size:clamp(.9rem,1.8vw,1.1rem);font-weight:400;color:var(--txt2);max-width:54ch;border-left:2px solid var(--ac);padding-left:1.1rem;line-height:1.6;margin-bottom:2.5rem}
+.hbot{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.hloc{display:flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hloc .ti{color:var(--ac)}
+.smw { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; cursor: pointer; z-index: 10; }
+.sm { width: 22px; height: 34px; border: 2px solid var(--muted); border-radius: 12px; display: flex; justify-content: center; padding-top: 4px; transition: border-color 300ms, transform 300ms; }
+.swh { width: 3px; height: 6px; background: var(--muted); border-radius: 2px; animation: m-scroll 1.5s infinite; transition: background-color 300ms; }
+@keyframes m-scroll { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+.stx { font-family: var(--fm); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac); opacity: 0; transform: translateY(-8px); transition: opacity 300ms, transform 300ms; pointer-events: none; }
+.smw:hover .sm { border-color: var(--ac); transform: translateY(2px); }
+.smw:hover .swh { background: var(--ac); }
+.smw:hover .stx { opacity: 1; transform: translateY(0); }
+
+/* ── SECTION SKELETON ── */
+.sw{padding:7rem 2rem}
+.si{max-width:1200px;margin:0 auto}
+.sh2{display:flex;align-items:baseline;gap:1.25rem;border-bottom:1px solid var(--br);padding-bottom:1.25rem;margin-bottom:3.5rem}
+.en{font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.st{font-family:var(--fd);font-size:var(--t-sec);font-weight:500;color:var(--txt);line-height:1.1}
+
+/* ── ABOUT ── */
+#about{background:var(--bg-s);transition:background-color 300ms var(--eio)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+@media(max-width:768px){.ag{grid-template-columns:1fr;gap:3rem}}
+.at p{color:var(--txt2);line-height:1.8;margin-bottom:1.1rem;font-size:1.02rem}
+.at p:first-child{font-size:1.08rem;color:var(--txt)}
+.dc2{display:flex;flex-direction:column;gap:1.5rem}
+.dg{display:flex;flex-direction:column;gap:.5rem}
+.dl{font-family:var(--fm);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.dt{display:flex;flex-wrap:wrap;gap:.35rem}
+.tg{font-family:var(--fm);font-size:.74rem;padding:.2rem .55rem;border:1px solid var(--brs);border-radius:2px;color:var(--txt2);background:var(--bg-c);transition:border-color 180ms var(--eio),color 180ms var(--eio)}
+.tg:hover,.tg.pro{border-color:var(--ac);color:var(--ac)}
+.tg.pro{background:rgba(74,124,111,.06)}
+
+/* ── PROJECTS HORIZONTAL SCROLL ── */
+#projects{background:var(--bg);transition:background-color 300ms var(--eio)}
+.pg-nav { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 1.5rem; }
+.pn-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--br); border-radius: 3px; color: var(--txt); font-size: 1.2rem; transition: all 180ms var(--eio); background: var(--bg-c); }
+.pn-btn:hover { color: var(--ac); border-color: var(--ac); }
+.pw { position: relative; display: flex; align-items: center; width: 100%; }
+.pg-scroll { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; padding-top: 0.5rem; width: 100%; -ms-overflow-style: none; scrollbar-width: none; }
+.pg-scroll::-webkit-scrollbar { display: none; }
+.pc { flex: 0 0 85%; scroll-snap-align: center; background: var(--bg-c); border: 1px solid var(--br); position: relative; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 300ms var(--eio), box-shadow 300ms var(--eio); min-height: 480px; }
+.pc:first-child { margin-left: 7.5%; }
+.pc:last-child { margin-right: 7.5%; }
+@media(min-width: 768px) {
+  .pc { flex: 0 0 65%; min-height: 560px; }
+  .pc:first-child { margin-left: 17.5%; }
+  .pc:last-child { margin-right: 17.5%; }
+}
+.pc:hover { transform: translateY(-4px); box-shadow: 0 12px 24px var(--brs); }
+.pc::after { content: ''; position: absolute; inset: 0; border: 2px solid transparent; transition: border-color 250ms var(--eio); pointer-events: none; z-index: 1; }
+.pc:hover::after { border-color: var(--ac); }
+.pc-logo { height: 240px; background: var(--bg-s); display: flex; align-items: center; justify-content: center; font-size: 4.5rem; color: var(--ac); border-bottom: 1px solid var(--br); transition: background-color 300ms var(--eio); }
+.pc:hover .pc-logo { background: rgba(74,124,111,0.06); }
+.fc { padding: 2rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+.ct2{font-family:var(--fd);font-size:1.4rem;font-weight:500;color:var(--txt);margin-bottom:.75rem;line-height:1.2}
+.cd{font-size:.875rem;color:var(--txt2);line-height:1.65;flex:1;margin-bottom:1.5rem}
+.sr{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.5rem}
+.stk{font-family:var(--fm);font-size:.68rem;padding:.15rem .5rem;border:1px solid var(--br);border-radius:2px;color:var(--muted);background:var(--bg-s);transition:color 200ms var(--eio),border-color 200ms var(--eio),background-color 200ms var(--eio)}
+.pc:hover .stk{color:var(--ac);border-color:rgba(74,124,111,.4);background:rgba(74,124,111,.05)}
+.cf{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.rp{font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:100px;background:var(--bg-s);border:1px solid var(--br);color:var(--muted)}
+.vl{display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color 180ms var(--eio),gap 180ms var(--eio)}
+.pc:hover .vl{color:var(--ac);gap:.65rem}
+.vl .ti{font-size:.85rem;transition:transform 180ms var(--eio)}
+.pc:hover .vl .ti{transform:translateX(2px)}
+
+/* ── MODAL ── */
+.modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 300ms var(--eio); }
+.modal.open { opacity: 1; pointer-events: auto; }
+.modal-bg { position: absolute; inset: 0; background: rgba(26,31,28,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.modal-content { position: relative; width: 92%; max-width: 900px; max-height: 90vh; background: var(--bg); border: 1px solid var(--br); border-radius: 4px; overflow-y: auto; padding: 3rem; z-index: 1; transform: translateY(20px); transition: transform 300ms var(--eio); }
+@media(max-width: 768px) { .modal-content { padding: 2rem 1.5rem; } }
+.modal.open .modal-content { transform: none; }
+.modal-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; color: var(--txt); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--brs); border-radius: 3px; transition: color 180ms, border-color 180ms; background: var(--bg-c); z-index: 10; }
+.modal-close:hover { color: var(--ac); border-color: var(--ac); }
+.m-title { font-family: var(--fd); font-size: 2rem; color: var(--txt); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem; }
+.m-desc { color: var(--txt2); margin-bottom: 2.5rem; font-size: 1.05rem; max-width: 600px; }
+.m-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+.m-screen { background: var(--bg-s); border: 1px solid var(--br); border-radius: 12px; aspect-ratio: 9/19; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); position: relative; overflow: hidden; text-align: center; padding: 1rem; }
+.m-screen i { font-size: 3rem; opacity: 0.3; margin-bottom: 1rem; color: var(--txt); }
+.m-screen span { font-family: var(--fm); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--txt); }
+.m-screen-img { background: var(--bg-s); border: 1px solid var(--br); border-radius: 12px; position: relative; overflow: hidden; }
+.m-screen-img img { width: 100%; height: auto; display: block; margin: 0; transition: transform 300ms var(--eio); }
+.m-screen-img:hover img { transform: scale(1.03); }
+.m-flow-badge { position: absolute; top: 12px; left: 12px; background: rgba(26,31,28,0.85); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); color: #fff; font-family: var(--fm); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0.35rem 0.6rem; border-radius: 6px; z-index: 2; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.1); }
+
+/* ── SKILLS ── */
+#skills{background:var(--bg-s);transition:background-color 300ms var(--eio)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:1px;border:1px solid var(--br)}
+.sc{background:var(--bg-c);border-right:1px solid var(--br);border-bottom:1px solid var(--br);padding:.75rem .5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;position:relative;cursor:none;opacity:0;transform:scale(.82);transition:opacity 500ms var(--eox),transform 500ms var(--eox),background-color 180ms var(--eio)}
+.sc.in{opacity:1;transform:scale(1)}
+.sc:hover{background:rgba(74,124,111,.07);z-index:2}
+.sn{font-family:var(--fm);font-size:.52rem;color:var(--muted);letter-spacing:.04em}
+.ss{font-family:var(--fd);font-size:1.35rem;font-weight:500;color:var(--txt);line-height:1}
+[data-g="fe"] .ss{color:var(--ac)}
+[data-g="be"] .ss{color:var(--wm)}
+.sk{font-size:.58rem;font-weight:500;color:var(--txt2)}
+.sg2{font-family:var(--fm);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stt{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--bg-c);border:1px solid var(--brs);padding:.45rem .7rem;font-size:.68rem;color:var(--txt);white-space:nowrap;pointer-events:none;opacity:0;z-index:10;transition:opacity 150ms var(--eio)}
+.sc:hover .stt{opacity:1}
+.leg{display:flex;gap:2rem;margin-top:1.5rem;flex-wrap:wrap}
+.li2{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--muted)}
+.ld{width:8px;height:8px;border-radius:50%}
+.ld.fe{background:var(--ac)}.ld.be{background:var(--wm)}.ld.db{background:var(--txt)}.ld.inf{background:var(--muted)}
+
+/* ── TIMELINE ── */
+#experience{background:var(--bg);transition:background-color 300ms var(--eio)}
+.tl{position:relative;padding-left:2rem}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,var(--ac) 0,var(--ac) 5px,transparent 5px,transparent 10px)}
+.te{position:relative;padding-bottom:3rem;opacity:0;transform:translateY(14px);transition:opacity 550ms var(--eox),transform 550ms var(--eox)}
+.te.in{opacity:1;transform:none}
+.te:last-child{padding-bottom:0}
+.tnd{position:absolute;left:-2rem;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--ac);transform:translateX(-3px);transition:background-color 300ms var(--eio)}
+.te.act .tnd{background:var(--ac)}
+.td{font-family:var(--fm);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.tc{font-family:var(--fd);font-size:1.1rem;font-weight:500;color:var(--txt);margin-bottom:.2rem}
+.tr{font-size:.875rem;font-weight:500;color:var(--ac);margin-bottom:.65rem}
+.ti2{font-size:.875rem;color:var(--txt2);max-width:62ch;line-height:1.65}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg-s);transition:background-color 300ms var(--eio)}
+.cl{display:flex;flex-direction:column}
+.ci2{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 0;border-top:1px solid var(--br);color:var(--txt2);transition:color 180ms var(--eio),padding-left 250ms var(--eox)}
+.ci2:last-child{border-bottom:1px solid var(--br)}
+.ci2:hover{color:var(--txt);padding-left:.5rem}
+.cic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--brs);border-radius:3px;flex-shrink:0;font-size:.95rem;transition:border-color 180ms var(--eio),color 180ms var(--eio),transform 250ms var(--eox)}
+.ci2:hover .cic{border-color:var(--ac);color:var(--ac);transform:rotate(-8deg) scale(1.08)}
+.cp{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:76px}
+.ch{font-size:.875rem}
+.ca{margin-left:auto;font-size:.78rem;opacity:0;transform:translateX(-8px);transition:opacity 180ms var(--eio),transform 180ms var(--eio)}
+.ci2:hover .ca{opacity:1;transform:translateX(0)}
+
+/* ── REVEAL CLASSES ── */
+.sl2{opacity:0;transform:translateX(-28px);transition:opacity 650ms var(--eox),transform 650ms var(--eox)}
+.sr2{opacity:0;transform:translateX(28px);transition:opacity 650ms var(--eox),transform 650ms var(--eox)}
+.fu{opacity:0;transform:translateY(20px);transition:opacity 550ms var(--eox),transform 550ms var(--eox)}
+.in{opacity:1!important;transform:none!important}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
+  .sl2,.sr2,.fu,.te,.sc,.pc{opacity:1!important;transform:none!important}
+}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div id="cur" aria-hidden="true"></div>
+
+<!-- Mobile nav -->
+<div id="mob" role="dialog" aria-modal="true" aria-label="Navigation">
+  <button class="mc ib" id="mcl" aria-label="Close menu"><i class="ti ti-x"></i></button>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- Nav -->
+<nav id="nav" aria-label="Site navigation">
+  <span class="nm" aria-label="Bikat Tilahun">B.T.</span>
+  <div class="nl">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="na">
+    <button class="ib" id="thb" aria-label="Toggle theme"><i class="ti ti-sun" id="thic"></i></button>
+    <button class="ib" id="hbg" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-labelledby="hname">
+  <div class="hbg" aria-hidden="true"></div>
+
+  <div class="hc">
+    <h1 class="hn" id="hname">Bikat<br>Tilahun</h1>
+    <p class="htag">Mobile application developer building scalable systems and intelligent workflows.</p>
+    <div class="hbot">
+      <span class="hloc"><i class="ti ti-map-pin" aria-hidden="true"></i> Addis Ababa Ethiopia</span>
+    </div>
+  </div>
+
+  <div class="smw" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" aria-label="Scroll down">
+    <div class="sm"><div class="swh"></div></div>
+    <span class="stx">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="atit">
+  <div class="sw"><div class="si">
+    <div class="sh2"><h2 class="st" id="atit">Background</h2></div>
+    <div class="ag">
+      <div class="at sl2">
+        <p>Mobile application developer building scalable systems. I design software for performance and reliability from encrypted local storage to offline capable applications.</p>
+        <p>Based in Addis Ababa. I design mobile interfaces using Flutter and React Native. I build backend REST APIs and manage database schemas. I also develop automated bots and data scraping tools to accelerate internal pipelines.</p>
+        <p>Pursuing a BSc in Computer Science at St Mary University. I focus on frontend performance and backend infrastructure.</p>
+      </div>
+      <div class="dc2 sr2">
+        <div class="dg"><span class="dl">Mobile</span><div class="dt"><span class="tg pro">Flutter</span><span class="tg pro">React Native</span><span class="tg pro">Dart</span><span class="tg">Android</span><span class="tg">Java</span><span class="tg">UI UX</span></div></div>
+        <div class="dg"><span class="dl">Web</span><div class="dt"><span class="tg pro">React</span><span class="tg pro">Node JS</span><span class="tg">JavaScript</span><span class="tg">REST APIs</span></div></div>
+        <div class="dg"><span class="dl">Data</span><div class="dt"><span class="tg pro">PostgreSQL</span><span class="tg pro">MySQL</span><span class="tg">Local DB</span><span class="tg">Offline</span></div></div>
+        <div class="dg"><span class="dl">Infrastructure</span><div class="dt"><span class="tg">Git</span><span class="tg">Hosting</span><span class="tg">Automation</span><span class="tg">Scraping</span></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" aria-labelledby="ptit">
+  <div class="sw"><div class="si">
+    <div class="sh2"><h2 class="st" id="ptit">Selected Work</h2></div>
+    
+    <div class="pg-nav fu">
+      <button class="pn-btn" id="p-prev" aria-label="Previous Project"><i class="ti ti-chevron-left"></i></button>
+      <button class="pn-btn" id="p-next" aria-label="Next Project"><i class="ti ti-chevron-right"></i></button>
+    </div>
+
+    <div class="pw fu">
+      <div class="pg-scroll" id="pgrid">
+
+        <article class="pc" onclick="openModal('spensy')" role="button" aria-label="View Spensy project">
+          <div class="pc-logo" aria-hidden="true"><i class="ti ti-wallet"></i></div>
+          <div class="fc">
+            <div>
+              <h3 class="ct2">Spensy</h3>
+              <p class="cd">Mobile budgeting application. Features interactive expense tracking dashboards and fully encrypted local storage. Keeps financial data private.</p>
+              <div class="sr"><span class="stk">Flutter</span><span class="stk">Dart</span><span class="stk">SQLite</span></div>
+            </div>
+            <div class="cf"><span class="rp">Lead Developer</span><span class="vl">Screenshots <i class="ti ti-arrow-right"></i></span></div>
+          </div>
+        </article>
+
+        <article class="pc" onclick="openModal('retrace')" role="button" aria-label="View ReTrace project">
+          <div class="pc-logo" aria-hidden="true"><i class="ti ti-recycle"></i></div>
+          <div class="fc">
+            <div>
+              <h3 class="ct2">ReTrace</h3>
+              <p class="cd">Circular hardware engine. Offline capable application. Uses native hardware diagnostics and spatial databases to repurpose electronics.</p>
+              <div class="sr"><span class="stk">Flutter</span><span class="stk">Spatial DB</span><span class="stk">Hardware APIs</span></div>
+            </div>
+            <div class="cf"><span class="rp">Full Stack</span><span class="vl">Screenshots <i class="ti ti-arrow-right"></i></span></div>
+          </div>
+        </article>
+
+        <article class="pc" onclick="openModal('tagsnap')" role="button" aria-label="View TagSnap project">
+          <div class="pc-logo" aria-hidden="true"><i class="ti ti-camera"></i></div>
+          <div class="fc">
+            <div>
+              <h3 class="ct2">TagSnap</h3>
+              <p class="cd">Estate sale management app. Integrates cloud based vision models. Scans catalogs and estimates values for items instantly.</p>
+              <div class="sr"><span class="stk">React Native</span><span class="stk">Vision Models</span><span class="stk">Node JS</span></div>
+            </div>
+            <div class="cf"><span class="rp">Mobile Engineer</span><span class="vl">Screenshots <i class="ti ti-arrow-right"></i></span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" aria-labelledby="sktit">
+  <div class="sw"><div class="si">
+    <div class="sh2"><h2 class="st" id="sktit">Technical Domain</h2></div>
+    <div class="sg" id="sgrid" role="list" aria-label="Skills periodic table"></div>
+    <div class="leg" aria-hidden="true">
+      <div class="li2"><span class="ld fe"></span>Mobile UI</div>
+      <div class="li2"><span class="ld be"></span>Backend</div>
+      <div class="li2"><span class="ld db"></span>Data</div>
+      <div class="li2"><span class="ld inf"></span>Infrastructure</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" aria-labelledby="extit">
+  <div class="sw"><div class="si">
+    <div class="sh2"><h2 class="st" id="extit">Chronology</h2></div>
+    <div class="tl" role="list">
+
+      <div class="te act" role="listitem">
+        <div class="tnd" aria-hidden="true"></div>
+        <div class="td">2025 to 2026</div>
+        <div class="tc">Gravity Technology</div>
+        <div class="tr">Application Development</div>
+        <p class="ti2">Developed high performance mobile applications. Optimized client side performance across iOS and Android platforms. Created automated scripts bots and data scraping tools to streamline operations.</p>
+      </div>
+
+      <div class="te" role="listitem">
+        <div class="tnd" aria-hidden="true"></div>
+        <div class="td">2025 to 2025</div>
+        <div class="tc">Gravity Technology</div>
+        <div class="tr">Hosting DevOps</div>
+        <p class="ti2">Deployed and hosted applications on production servers. Ensured uptime and reliability. Monitored system performance and resolved issues to optimize stability. Managed version control.</p>
+      </div>
+
+      <div class="te" role="listitem">
+        <div class="tnd" aria-hidden="true"></div>
+        <div class="td">2025 to 2025</div>
+        <div class="tc">Gravity Technology</div>
+        <div class="tr">Web Development</div>
+        <p class="ti2">Developed designed and maintained modern web applications. Wrote clean and maintainable code. Built robust REST APIs and managed backend database schemas.</p>
+      </div>
+
+      <div class="te" role="listitem">
+        <div class="tnd" aria-hidden="true"></div>
+        <div class="td">2022 to 2026</div>
+        <div class="tc">St Mary University</div>
+        <div class="tr">BSc in Computer Science</div>
+        <p class="ti2">Pursuing a Bachelor of Science in Computer Science in Addis Ababa. Focuses on software engineering principles algorithms and full stack development. Expected graduation in May 2026.</p>
+      </div>
+
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="cotit">
+  <div class="sw"><div class="si">
+    <div class="sh2"><h2 class="st" id="cotit">Reach Out</h2></div>
+    <ul class="cl fu" id="clist">
+      <li><a href="https://github.com/Bikat1995" class="ci2" target="_blank" rel="noopener noreferrer">
+        <div class="cic"><i class="ti ti-brand-github" aria-hidden="true"></i></div>
+        <span class="cp">GitHub</span><span class="ch">github.com/Bikat1995</span>
+        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
+      </a></li>
+      <li><a href="https://linkedin.com/in/bikat-tilahun-b6044940b" class="ci2" target="_blank" rel="noopener noreferrer">
+        <div class="cic"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></div>
+        <span class="cp">LinkedIn</span><span class="ch">linkedin.com/in/bikat-tilahun-b6044940b</span>
+        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
+      </a></li>
+      <li><a href="mailto:bikattilahunassefa@gmail.com" class="ci2">
+        <div class="cic"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <span class="cp">Email</span><span class="ch">bikattilahunassefa@gmail.com</span>
+        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
+      </a></li>
+      <li><a href="tel:+251969485212" class="ci2">
+        <div class="cic"><i class="ti ti-phone" aria-hidden="true"></i></div>
+        <span class="cp">Phone</span><span class="ch">+251 969 48 52 12</span>
+        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
+      </a></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-bg" onclick="closeModal()"></div>
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close modal" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ── THEME ── */
+const html=document.documentElement,thb=document.getElementById('thb'),thic=document.getElementById('thic');
+function applyTheme(t){html.setAttribute('data-theme',t);thic.className=t==='dark'?'ti ti-moon':'ti ti-sun'}
+const stored=localStorage.getItem('theme');
+applyTheme(stored||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+thb.addEventListener('click',()=>{const n=html.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(n);localStorage.setItem('theme',n)});
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{if(!localStorage.getItem('theme'))applyTheme(e.matches?'dark':'light')});
+
+/* ── NAV ── */
+const nav=document.getElementById('nav'),hero=document.getElementById('hero');
+window.addEventListener('scroll',()=>nav.classList.toggle('vis',window.scrollY>hero.offsetHeight*.55),{passive:true});
+
+/* ── MOBILE NAV ── */
+const mob=document.getElementById('mob'),hbg=document.getElementById('hbg'),mcl=document.getElementById('mcl');
+hbg.addEventListener('click',()=>{mob.classList.add('op');document.body.style.overflow='hidden'});
+function closeMob(){mob.classList.remove('op');document.body.style.overflow=''}
+mcl.addEventListener('click',closeMob);
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMob));
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cur');
+if(window.matchMedia('(hover:hover)').matches){
+  let mx=-100,my=-100,cx=-100,cy=-100;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.sc,.pc,[role="button"],.pn-btn'))cur.classList.add('hv')});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.sc,.pc,[role="button"],.pn-btn'))cur.classList.remove('hv')});
+  (function loop(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
+}
+
+/* ── MODAL SYSTEM ── */
+const projectData = {
+  spensy: {
+    title: 'Spensy',
+    icon: 'ti-wallet',
+    desc: 'Mobile budgeting application with encrypted local storage and interactive expense tracking dashboards. Keeps financial data completely private with fluid 60fps animations.',
+    images: [
+      { src: 'Spensy/photo_2026-06-22_12-18-51.jpg', name: 'Dashboard' },
+      { src: 'Spensy/photo_2026-06-22_12-17-39.jpg', name: 'Expenses List' },
+      { src: 'Spensy/photo_2026-06-22_12-23-09.jpg', name: 'Add Transaction' },
+      { src: 'Spensy/photo_2026-06-22_12-19-36.jpg', name: 'Breakdown' },
+      { src: 'Spensy/photo_2026-06-22_12-19-45.jpg', name: 'Settings' }
+    ]
+  },
+  retrace: {
+    title: 'ReTrace',
+    icon: 'ti-recycle',
+    desc: 'Circular hardware engine application utilizing native hardware diagnostics and spatial databases to repurpose electronics. Offline capable with background sync.',
+    images: [
+      { src: 'ReTrace/photo_2026-06-22_12-20-27.jpg', name: 'Find Device' },
+      { src: 'ReTrace/photo_2026-06-22_12-17-38.jpg', name: 'Secure Wipe' },
+      { src: 'ReTrace/photo_2026-06-22_12-17-37 (2).jpg', name: 'Receiver Map' },
+      { src: 'ReTrace/photo_2026-06-22_12-17-34.jpg', name: 'Impact Metrics' },
+      { src: 'ReTrace/photo_2026-06-22_12-17-37.jpg', name: 'Community Hubs' },
+      { src: 'ReTrace/photo_2026-06-22_12-17-36.jpg', name: 'Security' }
+    ]
+  },
+  tagsnap: {
+    title: 'TagSnap',
+    icon: 'ti-camera',
+    desc: 'Estate sale management app built on React Native. Instantly scans catalogs and estimates values for items using integrated cloud based vision models.',
+    screens: ['Camera Scanner', 'Item Catalog', 'Value Estimate', 'Export List']
+  }
+};
+
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modal-body');
+
+function openModal(id) {
+  const data = projectData[id];
+  if(!data) return;
+  
+  let screensHtml = '';
+  if (data.images) {
+    screensHtml = data.images.map((img, i) => `
+      <div class="m-screen-img">
+        <div class="m-flow-badge">0${i+1} ${img.name}</div>
+        <img src="${img.src}" alt="${data.title} ${img.name}" loading="lazy">
+      </div>
+    `).join('');
+  } else {
+    screensHtml = data.screens.map(s => `
+      <div class="m-screen">
+        <i class="ti ti-photo"></i>
+        <span>${s}</span>
+      </div>
+    `).join('');
+  }
+
+  modalBody.innerHTML = `
+    <h3 class="m-title"><i class="ti ${data.icon}"></i> ${data.title}</h3>
+    <p class="m-desc">${data.desc}</p>
+    <div class="m-screens">${screensHtml}</div>
+  `;
+  
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+// Close modal on escape key
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+});
+
+/* ── HORIZONTAL SCROLL ── */
+const pgScroll = document.getElementById('pgrid');
+const pPrev = document.getElementById('p-prev');
+const pNext = document.getElementById('p-next');
+
+if (pPrev && pNext && pgScroll) {
+  pPrev.addEventListener('click', () => {
+    pgScroll.scrollBy({ left: -pgScroll.clientWidth, behavior: 'smooth' });
+  });
+  pNext.addEventListener('click', () => {
+    pgScroll.scrollBy({ left: pgScroll.clientWidth, behavior: 'smooth' });
+  });
+}
+
+/* ── SKILLS TABLE ── */
+const SKILLS=[
+  {n:'01',s:'Fl',k:'Flutter',g:'fe',t:'Cross platform Dart'},
+  {n:'02',s:'Rn',k:'React Native',g:'fe',t:'Mobile JavaScript'},
+  {n:'03',s:'Dt',k:'Dart',g:'fe',t:'Isolates Null safety'},
+  {n:'04',s:'Rc',k:'React',g:'fe',t:'Web UI State management'},
+  {n:'05',s:'An',k:'Android',g:'fe',t:'Native modules Java'},
+  {n:'06',s:'Nd',k:'Node JS',g:'be',t:'REST APIs Event loop'},
+  {n:'07',s:'Js',k:'JavaScript',g:'fe',t:'ES6 Async await'},
+  {n:'08',s:'Jv',k:'Java',g:'be',t:'OOP Native Android'},
+  {n:'09',s:'Rs',k:'REST',g:'be',t:'API design Integration'},
+  {n:'10',s:'Py',k:'Python',g:'be',t:'Automation Scraping'},
+  {n:'11',s:'Pg',k:'PostgreSQL',g:'db',t:'Relational DB Optimization'},
+  {n:'12',s:'My',k:'MySQL',g:'db',t:'Schema design Queries'},
+  {n:'13',s:'Ls',k:'Local DB',g:'db',t:'Encrypted local storage SQLite'},
+  {n:'14',s:'Of',k:'Offline',g:'db',t:'Sync strategies Local'},
+  {n:'15',s:'Gt',k:'Git',g:'inf',t:'Version control Branching'},
+  {n:'16',s:'Hs',k:'Hosting',g:'inf',t:'Deployments Uptime'},
+  {n:'17',s:'Ui',k:'UI UX',g:'fe',t:'Mobile design Animations'},
+  {n:'18',s:'Ai',k:'AI',g:'be',t:'Assisted workflows Integration'},
+];
+const sgrid=document.getElementById('sgrid');
+SKILLS.forEach(s=>{
+  const el=document.createElement('div');
+  el.className='sc';el.setAttribute('data-g',s.g);el.setAttribute('role','listitem');
+  el.setAttribute('tabindex','0');el.setAttribute('aria-label',`${s.k} ${s.t}`);
+  el.innerHTML=`<span class="sn">${s.n}</span><span class="ss">${s.s}</span><span class="sk">${s.k}</span><span class="sg2">${s.g.toUpperCase()}</span><div class="stt" role="tooltip">${s.t}</div>`;
+  sgrid.appendChild(el);
+});
+
+/* ── OBSERVERS ── */
+const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(reduced){
+  document.querySelectorAll('.sl2,.sr2,.fu,.te,.sc,.pc').forEach(el=>el.classList.add('in'));
+}else{
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.sl2,.sr2,.fu').forEach(el=>obs.observe(el));
+
+  // Projects stagger
+  const pobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.pc').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*65));pobs.disconnect()}})},{threshold:.05});
+  if(pgScroll)pobs.observe(pgScroll);
+
+  // Skills stagger
+  const sobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.sc').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*38));sobs.disconnect()}})},{threshold:.05});
+  if(sgrid)sobs.observe(sgrid);
+
+  // Timeline cascade
+  const tobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.te').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*110));tobs.disconnect()}})},{threshold:.05});
+  const tl=document.querySelector('.tl');if(tl)tobs.observe(tl);
+}
+</script>
+</body>
+</html>
