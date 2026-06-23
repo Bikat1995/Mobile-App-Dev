@@ -3,661 +3,1109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bikat Tilahun Developer Addis Ababa</title>
-<meta name="description" content="Mobile Application Developer specializing in scalable applications. Based in Addis Ababa Ethiopia.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont/dist/tabler-icons.min.css">
+<title>Bikat Tilahun</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <style>
-/* ══ PALETTE: Oxidized Copper ══ */
-:root{
-  --bg:#EAE6DE;--bg-s:#F3EFE7;--bg-c:#FAFAF7;
-  --txt:#1A1F1C;--txt2:#485249;--muted:#7A8C85;
-  --ac:#4A7C6F;--wm:#C4A882;
-  --br:rgba(26,31,28,.1);--brs:rgba(26,31,28,.22);
-  --nav:rgba(234,230,222,.92);
-  --code-bg:#1A1F1C;--code-txt:#4A7C6F;
-  --fd:'Playfair Display',Georgia,serif;
-  --fb:'DM Sans',system-ui,sans-serif;
-  --fm:ui-monospace,'Cascadia Code','Menlo',monospace;
-  --t-hero:clamp(3rem,9vw,8rem);
-  --t-sec:clamp(1.7rem,3.5vw,2.5rem);
-  --eox:cubic-bezier(.16,1,.3,1);
-  --eio:cubic-bezier(.25,.46,.45,.94);
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#1A1F1C;--bg-s:#222D28;--bg-c:#1E2721;
-    --txt:#E8E4DC;--txt2:#A8A39A;--muted:#6A7C75;
-    --ac:#5A9A8A;--wm:#D4B896;
-    --br:rgba(232,228,220,.09);--brs:rgba(232,228,220,.2);
-    --nav:rgba(26,31,28,.94);
-    --code-bg:#0E1410;--code-txt:#5A9A8A;
-  }
-}
-[data-theme="dark"]{
-  --bg:#1A1F1C;--bg-s:#222D28;--bg-c:#1E2721;
-  --txt:#E8E4DC;--txt2:#A8A39A;--muted:#6A7C75;
-  --ac:#5A9A8A;--wm:#D4B896;
-  --br:rgba(232,228,220,.09);--brs:rgba(232,228,220,.2);
-  --nav:rgba(26,31,28,.94);
-  --code-bg:#0E1410;--code-txt:#5A9A8A;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0c0c;
+  --surface: #141414;
+  --border: #222;
+  --text: #e8e8e8;
+  --muted: #666;
+  --accent: #c9a84c;
+  --font: 'DM Sans', sans-serif;
 }
 
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--fb);font-size:1rem;color:var(--txt);background:var(--bg);line-height:1.65;overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;transition:background-color 300ms var(--eio),color 300ms var(--eio)}
-@media(hover:none),(pointer:coarse){body{cursor:auto}}
-a{color:inherit;text-decoration:none}
-ul{list-style:none}
-button{cursor:none;background:none;border:none}
-@media(hover:none),(pointer:coarse){button,a{cursor:pointer}}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 
-/* ── CURSOR ── */
-#cur{position:fixed;width:6px;height:6px;background:var(--ac);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 200ms var(--eio),height 200ms var(--eio),opacity 200ms var(--eio),background-color 300ms var(--eio);will-change:left,top}
-#cur.hv{width:24px;height:24px;opacity:.4}
-@media(hover:none),(pointer:coarse){#cur{display:none}}
-
-/* ── NAV ── */
-#nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.875rem 2rem;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--br);transform:translateY(-110%);transition:transform 450ms var(--eox),background-color 300ms var(--eio)}
-#nav.vis{transform:translateY(0)}
-.nm{font-family:var(--fd);font-size:1rem;font-weight:600;color:var(--ac);letter-spacing:.04em}
-.nl{display:flex;gap:2rem}
-.nl a{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color 180ms var(--eio)}
-.nl a:hover{color:var(--ac)}
-@media(max-width:768px){.nl{display:none}}
-.na{display:flex;align-items:center;gap:.75rem}
-.ib{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--brs);border-radius:3px;color:var(--muted);font-size:.9rem;transition:color 180ms var(--eio),border-color 180ms var(--eio)}
-.ib:hover{color:var(--ac);border-color:var(--ac)}
-#hbg{display:none}
-@media(max-width:768px){#hbg{display:flex}}
-
-/* ── MOBILE OVERLAY ── */
-#mob{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(100%);transition:transform 500ms var(--eox),background-color 300ms var(--eio)}
-#mob.op{transform:translateX(0)}
-.mc{position:absolute;top:1.5rem;right:1.5rem;color:var(--muted);font-size:1.4rem}
-#mob a{font-family:var(--fd);font-size:2.2rem;font-weight:500;color:var(--txt);transition:color 150ms var(--eio)}
-#mob a:hover{color:var(--ac)}
-
-/* ── HERO ── */
-#hero{min-height:100svh;min-height:100vh;padding:2rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.hbg{position:absolute;inset:0;background-image:linear-gradient(var(--br) 1px,transparent 1px),linear-gradient(90deg,var(--br) 1px,transparent 1px);background-size:72px 72px;opacity:.6;animation:gd 25s linear infinite;pointer-events:none}
-@keyframes gd{from{background-position:0 0}to{background-position:72px 72px}}
-
-.dc{position:absolute;top:2rem;right:2rem;text-align:right;z-index:2;font-family:var(--fm)}
-.dcb{display:flex;flex-direction:column;gap:.15rem;margin-bottom:.75rem}
-.dcl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
-.dcv{font-size:.82rem;color:var(--txt);letter-spacing:.04em}
-.dcd{width:100%;height:1px;background:var(--brs);margin-bottom:.75rem;display:block}
-@media(max-width:500px){.dc{display:none}}
-
-.hc{position:relative;z-index:2;max-width:1200px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:3rem}
-.hc-left{flex:1;min-width:0}
-.hc-photo{flex:0 0 clamp(200px,28vw,360px);position:relative;z-index:2}
-.hc-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:4px;display:block;filter:grayscale(12%);}
-.hc-photo::after{content:'';position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px var(--br);pointer-events:none}
-@media(max-width:768px){.hc{flex-direction:column-reverse;gap:2rem}.hc-photo{flex:0 0 auto;width:clamp(140px,55vw,220px);align-self:flex-start}}
-.hlb{font-family:var(--fm);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
-.hlb::before{content:'';display:block;width:24px;height:1px;background:var(--ac)}
-.hn{font-family:var(--fd);font-size:var(--t-hero);font-weight:600;line-height:.9;letter-spacing:-.02em;color:var(--txt);margin-bottom:2rem}
-.htag{font-size:clamp(.9rem,1.8vw,1.1rem);font-weight:400;color:var(--txt2);max-width:54ch;border-left:2px solid var(--ac);padding-left:1.1rem;line-height:1.6;margin-bottom:2.5rem}
-.hbot{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-.hloc{display:flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.hloc .ti{color:var(--ac)}
-.smw { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; cursor: pointer; z-index: 10; }
-.sm { width: 22px; height: 34px; border: 2px solid var(--muted); border-radius: 12px; display: flex; justify-content: center; padding-top: 4px; transition: border-color 300ms, transform 300ms; }
-.swh { width: 3px; height: 6px; background: var(--muted); border-radius: 2px; animation: m-scroll 1.5s infinite; transition: background-color 300ms; }
-@keyframes m-scroll { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
-.stx { font-family: var(--fm); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ac); opacity: 0; transform: translateY(-8px); transition: opacity 300ms, transform 300ms; pointer-events: none; }
-.smw:hover .sm { border-color: var(--ac); transform: translateY(2px); }
-.smw:hover .swh { background: var(--ac); }
-.smw:hover .stx { opacity: 1; transform: translateY(0); }
-
-/* ── SECTION SKELETON ── */
-.sw{padding:7rem 2rem}
-.si{max-width:1200px;margin:0 auto}
-.sh2{display:flex;align-items:baseline;gap:1.25rem;border-bottom:1px solid var(--br);padding-bottom:1.25rem;margin-bottom:3.5rem}
-.en{font-family:var(--fm);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
-.st{font-family:var(--fd);font-size:var(--t-sec);font-weight:500;color:var(--txt);line-height:1.1}
-
-/* ── ABOUT ── */
-#about{background:var(--bg-s);transition:background-color 300ms var(--eio)}
-.ag{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-@media(max-width:768px){.ag{grid-template-columns:1fr;gap:3rem}}
-.at p{color:var(--txt2);line-height:1.8;margin-bottom:1.1rem;font-size:1.02rem}
-.at p:first-child{font-size:1.08rem;color:var(--txt)}
-.dc2{display:flex;flex-direction:column;gap:1.5rem}
-.dg{display:flex;flex-direction:column;gap:.5rem}
-.dl{font-family:var(--fm);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
-.dt{display:flex;flex-wrap:wrap;gap:.35rem}
-.tg{font-family:var(--fm);font-size:.74rem;padding:.2rem .55rem;border:1px solid var(--brs);border-radius:2px;color:var(--txt2);background:var(--bg-c);transition:border-color 180ms var(--eio),color 180ms var(--eio)}
-.tg:hover,.tg.pro{border-color:var(--ac);color:var(--ac)}
-.tg.pro{background:rgba(74,124,111,.06)}
-
-/* ── PROJECTS HORIZONTAL SCROLL ── */
-#projects{background:var(--bg);transition:background-color 300ms var(--eio)}
-.pg-nav { display: flex; gap: 0.5rem; justify-content: flex-end; margin-bottom: 1.5rem; }
-.pn-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--br); border-radius: 3px; color: var(--txt); font-size: 1.2rem; transition: all 180ms var(--eio); background: var(--bg-c); }
-.pn-btn:hover { color: var(--ac); border-color: var(--ac); }
-.pw { position: relative; display: flex; align-items: center; width: 100%; }
-.pg-scroll { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; padding-top: 0.5rem; width: 100%; -ms-overflow-style: none; scrollbar-width: none; }
-.pg-scroll::-webkit-scrollbar { display: none; }
-.pc { flex: 0 0 85%; scroll-snap-align: center; background: var(--bg-c); border: 1px solid var(--br); position: relative; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 300ms var(--eio), box-shadow 300ms var(--eio); min-height: 480px; }
-.pc:first-child { margin-left: 7.5%; }
-.pc:last-child { margin-right: 7.5%; }
-@media(min-width: 768px) {
-  .pc { flex: 0 0 65%; min-height: 560px; }
-  .pc:first-child { margin-left: 17.5%; }
-  .pc:last-child { margin-right: 17.5%; }
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 60px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(12,12,12,0.92);
+  backdrop-filter: blur(12px);
 }
-.pc:hover { transform: translateY(-4px); box-shadow: 0 12px 24px var(--brs); }
-.pc::after { content: ''; position: absolute; inset: 0; border: 2px solid transparent; transition: border-color 250ms var(--eio); pointer-events: none; z-index: 1; }
-.pc:hover::after { border-color: var(--ac); }
-.pc-logo { height: 240px; background: var(--bg-s); display: flex; align-items: center; justify-content: center; font-size: 4.5rem; color: var(--ac); border-bottom: 1px solid var(--br); transition: background-color 300ms var(--eio); }
-.pc:hover .pc-logo { background: rgba(74,124,111,0.06); }
-.fc { padding: 2rem; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-.ct2{font-family:var(--fd);font-size:1.4rem;font-weight:500;color:var(--txt);margin-bottom:.75rem;line-height:1.2}
-.cd{font-size:.875rem;color:var(--txt2);line-height:1.65;flex:1;margin-bottom:1.5rem}
-.sr{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.5rem}
-.stk{font-family:var(--fm);font-size:.68rem;padding:.15rem .5rem;border:1px solid var(--br);border-radius:2px;color:var(--muted);background:var(--bg-s);transition:color 200ms var(--eio),border-color 200ms var(--eio),background-color 200ms var(--eio)}
-.pc:hover .stk{color:var(--ac);border-color:rgba(74,124,111,.4);background:rgba(74,124,111,.05)}
-.cf{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-.rp{font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:100px;background:var(--bg-s);border:1px solid var(--br);color:var(--muted)}
-.vl{display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color 180ms var(--eio),gap 180ms var(--eio)}
-.pc:hover .vl{color:var(--ac);gap:.65rem}
-.vl .ti{font-size:.85rem;transition:transform 180ms var(--eio)}
-.pc:hover .vl .ti{transform:translateX(2px)}
-
-/* ── MODAL ── */
-.modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 300ms var(--eio); }
-.modal.open { opacity: 1; pointer-events: auto; }
-.modal-bg { position: absolute; inset: 0; background: rgba(26,31,28,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.modal-content { position: relative; width: 92%; max-width: 900px; max-height: 90vh; background: var(--bg); border: 1px solid var(--br); border-radius: 4px; overflow-y: auto; padding: 3rem; z-index: 1; transform: translateY(20px); transition: transform 300ms var(--eio); }
-@media(max-width: 768px) { .modal-content { padding: 2rem 1.5rem; } }
-.modal.open .modal-content { transform: none; }
-.modal-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; color: var(--txt); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--brs); border-radius: 3px; transition: color 180ms, border-color 180ms; background: var(--bg-c); z-index: 10; }
-.modal-close:hover { color: var(--ac); border-color: var(--ac); }
-.m-title { font-family: var(--fd); font-size: 2rem; color: var(--txt); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 1rem; }
-.m-desc { color: var(--txt2); margin-bottom: 2.5rem; font-size: 1.05rem; max-width: 600px; }
-.m-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
-.m-screen { background: var(--bg-s); border: 1px solid var(--br); border-radius: 12px; aspect-ratio: 9/19; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); position: relative; overflow: hidden; text-align: center; padding: 1rem; }
-.m-screen i { font-size: 3rem; opacity: 0.3; margin-bottom: 1rem; color: var(--txt); }
-.m-screen span { font-family: var(--fm); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--txt); }
-.m-screen-img { background: var(--bg-s); border: 1px solid var(--br); border-radius: 12px; position: relative; overflow: hidden; }
-.m-screen-img img { width: 100%; height: auto; display: block; margin: 0; transition: transform 300ms var(--eio); }
-.m-screen-img:hover img { transform: scale(1.03); }
-.m-flow-badge { position: absolute; top: 12px; left: 12px; background: rgba(26,31,28,0.85); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); color: #fff; font-family: var(--fm); font-size: 0.65rem; letter-spacing: 0.05em; padding: 0.35rem 0.6rem; border-radius: 6px; z-index: 2; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.1); }
-
-/* ── SKILLS ── */
-#skills{background:var(--bg-s);transition:background-color 300ms var(--eio)}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:1px;border:1px solid var(--br)}
-.sc{background:var(--bg-c);border-right:1px solid var(--br);border-bottom:1px solid var(--br);padding:.75rem .5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;position:relative;cursor:none;opacity:0;transform:scale(.82);transition:opacity 500ms var(--eox),transform 500ms var(--eox),background-color 180ms var(--eio)}
-.sc.in{opacity:1;transform:scale(1)}
-.sc:hover{background:rgba(74,124,111,.07);z-index:2}
-.sn{font-family:var(--fm);font-size:.52rem;color:var(--muted);letter-spacing:.04em}
-.ss{font-family:var(--fd);font-size:1.35rem;font-weight:500;color:var(--txt);line-height:1}
-[data-g="fe"] .ss{color:var(--ac)}
-[data-g="be"] .ss{color:var(--wm)}
-.sk{font-size:.58rem;font-weight:500;color:var(--txt2)}
-.sg2{font-family:var(--fm);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.stt{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--bg-c);border:1px solid var(--brs);padding:.45rem .7rem;font-size:.68rem;color:var(--txt);white-space:nowrap;pointer-events:none;opacity:0;z-index:10;transition:opacity 150ms var(--eio)}
-.sc:hover .stt{opacity:1}
-.leg{display:flex;gap:2rem;margin-top:1.5rem;flex-wrap:wrap}
-.li2{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--muted)}
-.ld{width:8px;height:8px;border-radius:50%}
-.ld.fe{background:var(--ac)}.ld.be{background:var(--wm)}.ld.db{background:var(--txt)}.ld.inf{background:var(--muted)}
-
-/* ── TIMELINE ── */
-#experience{background:var(--bg);transition:background-color 300ms var(--eio)}
-.tl{position:relative;padding-left:2rem}
-.tl::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,var(--ac) 0,var(--ac) 5px,transparent 5px,transparent 10px)}
-.te{position:relative;padding-bottom:3rem;opacity:0;transform:translateY(14px);transition:opacity 550ms var(--eox),transform 550ms var(--eox)}
-.te.in{opacity:1;transform:none}
-.te:last-child{padding-bottom:0}
-.tnd{position:absolute;left:-2rem;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--ac);transform:translateX(-3px);transition:background-color 300ms var(--eio)}
-.te.act .tnd{background:var(--ac)}
-.td{font-family:var(--fm);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
-.tc{font-family:var(--fd);font-size:1.1rem;font-weight:500;color:var(--txt);margin-bottom:.2rem}
-.tr{font-size:.875rem;font-weight:500;color:var(--ac);margin-bottom:.65rem}
-.ti2{font-size:.875rem;color:var(--txt2);max-width:62ch;line-height:1.65}
-
-/* ── CONTACT ── */
-#contact{background:var(--bg-s);transition:background-color 300ms var(--eio)}
-.cl{display:flex;flex-direction:column}
-.ci2{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 0;border-top:1px solid var(--br);color:var(--txt2);transition:color 180ms var(--eio),padding-left 250ms var(--eox)}
-.ci2:last-child{border-bottom:1px solid var(--br)}
-.ci2:hover{color:var(--txt);padding-left:.5rem}
-.cic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--brs);border-radius:3px;flex-shrink:0;font-size:.95rem;transition:border-color 180ms var(--eio),color 180ms var(--eio),transform 250ms var(--eox)}
-.ci2:hover .cic{border-color:var(--ac);color:var(--ac);transform:rotate(-8deg) scale(1.08)}
-.cp{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:76px}
-.ch{font-size:.875rem}
-.ca{margin-left:auto;font-size:.78rem;opacity:0;transform:translateX(-8px);transition:opacity 180ms var(--eio),transform 180ms var(--eio)}
-.ci2:hover .ca{opacity:1;transform:translateX(0)}
-
-/* ── REVEAL CLASSES ── */
-.sl2{opacity:0;transform:translateX(-28px);transition:opacity 650ms var(--eox),transform 650ms var(--eox)}
-.sr2{opacity:0;transform:translateX(28px);transition:opacity 650ms var(--eox),transform 650ms var(--eox)}
-.fu{opacity:0;transform:translateY(20px);transition:opacity 550ms var(--eox),transform 550ms var(--eox)}
-.in{opacity:1!important;transform:none!important}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
-  .sl2,.sr2,.fu,.te,.sc,.pc{opacity:1!important;transform:none!important}
+.logo { font-size: 15px; font-weight: 500; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .15s; }
+.nav-links a:hover { color: var(--text); }
+.nav-toggle {
+  display: none;
+  width: 42px; height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(18,18,18,.92);
+  color: var(--text);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
 }
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.nav-toggle span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 68px;
+  left: 20px;
+  right: 20px;
+  z-index: 49;
+  background: rgba(12,12,12,.98);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.28);
+}
+.mobile-nav a {
+  display: block;
+  padding: 12px 10px;
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 10px;
+}
+.mobile-nav a:hover { background: rgba(255,255,255,.04); }
+.mobile-nav.is-open { display: block; }
+body.nav-open { overflow: hidden; }
+body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+.nav-hire {
+  font-size: 13px; font-weight: 500; font-family: var(--font);
+  color: #0c0c0c; background: var(--accent);
+  border: none; padding: 8px 18px; border-radius: 6px;
+  cursor: pointer; text-decoration: none;
+  transition: opacity .15s;
+}
+.nav-hire:hover { opacity: .85; }
+
+/* HERO */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 96px 40px 64px;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: url('photo_2026-03-14_08-12-11.jpg') center/cover no-repeat;
+  filter: brightness(0.28);
+}
+/* Fallback if photo fails */
+.hero-img-fallback {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, #141414 0%, #0c0c0c 100%);
+}
+.hero-body { position: relative; z-index: 2; max-width: 700px; }
+.hero-label {
+  font-size: 12px; color: var(--accent); letter-spacing: .12em;
+  text-transform: uppercase; font-weight: 500; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.03em; color: var(--text);
+  margin-bottom: 28px;
+}
+h1 em { font-style: italic; }
+.hero-desc {
+  font-size: 16px; line-height: 1.7; font-weight: 300;
+  color: rgba(232,232,232,.55); max-width: 420px; margin-bottom: 40px;
+}
+.hero-actions { display: flex; align-items: center; gap: 20px; }
+.btn-primary {
+  font-size: 13px; font-weight: 500; font-family: var(--font);
+  color: #0c0c0c; background: var(--accent);
+  padding: 11px 22px; border-radius: 6px;
+  text-decoration: none; transition: opacity .15s;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-ghost {
+  font-size: 13px; color: var(--muted);
+  text-decoration: none; transition: color .15s;
+}
+.btn-ghost:hover { color: var(--text); }
+
+/* Floating project card (ALLYS reference) */
+.hero-card {
+  position: absolute; bottom: 64px; right: 40px; z-index: 2;
+  background: rgba(20,20,20,.96); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 22px; width: 232px;
+}
+.card-badge {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  color: var(--accent); border: 1px solid rgba(201,168,76,.3);
+  padding: 3px 8px; border-radius: 4px;
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px;
+}
+.card-meta { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+.card-title { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 2px; letter-spacing: -.01em; }
+.card-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+.card-link { font-size: 12px; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 5px; }
+.card-link:hover { opacity: .8; }
+
+/* SECTIONS */
+section { padding: 96px 40px; border-top: 1px solid var(--border); }
+.section-label {
+  font-size: 11px; color: var(--muted); letter-spacing: .12em;
+  text-transform: uppercase; font-weight: 500; margin-bottom: 40px;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 48px); font-weight: 300;
+  letter-spacing: -.025em; line-height: 1.1; color: var(--text);
+}
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 56px;
+}
+.link-quiet {
+  font-size: 13px; color: var(--muted); text-decoration: none; transition: color .15s;
+}
+.link-quiet:hover { color: var(--text); }
+
+/* ABOUT */
+#about { background: var(--surface); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-text p { font-size: 15px; line-height: 1.75; color: rgba(232,232,232,.6); font-weight: 300; margin-bottom: 18px; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-text strong { color: var(--text); font-weight: 500; }
+.fact-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+.fact-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.fact-row:first-child { border-top: 1px solid var(--border); }
+.fact-key { color: var(--muted); font-weight: 400; }
+.fact-val { color: var(--text); font-weight: 500; }
+
+/* SKILLS */
+#skills {}
+.skills-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.skill-row {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: start;
+  min-width: 0;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+  transition: background .1s;
+}
+.skill-row:nth-child(-n+2) { border-top: 1px solid var(--border); }
+.skill-name { font-size: 15px; font-weight: 400; color: var(--text); }
+.skill-items {
+  min-width: 0;
+  font-size: 13px; color: var(--muted); font-weight: 300;
+  text-align: left; max-width: none; line-height: 1.6; overflow-wrap: anywhere;
+}
+
+/* PROJECTS */
+#projects { background: var(--surface); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.project-card {
+  background: var(--bg); padding: 32px 28px;
+  text-decoration: none; display: flex; flex-direction: column;
+  transition: background .15s;
+  border-right: 1px solid var(--border);
+}
+.project-card:last-child { border-right: none; }
+.project-card:hover { background: #111; }
+.project-num { font-size: 11px; color: var(--muted); letter-spacing: .1em; margin-bottom: 28px; }
+.project-name { font-size: 22px; font-weight: 400; letter-spacing: -.015em; color: var(--text); margin-bottom: 10px; }
+.project-desc { font-size: 13px; line-height: 1.7; color: var(--muted); font-weight: 300; margin-bottom: 28px; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 32px; }
+.stack-tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 3px 8px; border-radius: 4px; }
+.project-cta {
+  margin-top: auto;
+  width: fit-content;
+  font-size: 12px; color: var(--accent); display: flex; align-items: center; gap: 6px;
+  background: none; border: none; padding: 0; cursor: pointer; font-family: var(--font);
+}
+.project-cta svg { transition: transform .15s; }
+.project-card:hover .project-cta svg { transform: translateX(3px); }
+.project-cta:focus-visible {
+  outline: 2px solid rgba(201,168,76,.7);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.project-preview {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px; background: rgba(6,6,6,.72);
+  backdrop-filter: blur(12px);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
+.project-preview.is-open { opacity: 1; pointer-events: auto; }
+.project-preview-panel {
+  width: min(1120px, 100%);
+  max-height: min(88vh, 920px);
+  overflow: auto;
+  background: #101010;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  box-shadow: 0 28px 100px rgba(0,0,0,.45);
+  padding: 24px;
+}
+.project-preview-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 24px; margin-bottom: 24px;
+}
+.preview-kicker {
+  display: inline-flex; align-items: center;
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid rgba(201,168,76,.28);
+  padding: 5px 9px; border-radius: 999px; margin-bottom: 14px;
+}
+.preview-title { font-size: 28px; font-weight: 400; letter-spacing: -.02em; margin-bottom: 6px; }
+.preview-subtitle { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 520px; }
+.preview-close {
+  flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 999px;
+  border: 1px solid var(--border); background: #151515; color: var(--text);
+  cursor: pointer; font-size: 20px; line-height: 1;
+}
+.preview-close:hover { background: #1b1b1b; }
+.preview-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.preview-shot {
+  position: relative;
+  background: #0d0d0d;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+}
+.preview-shot-label {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  color: #f3e7bf; background: rgba(8,8,8,.76); border: 1px solid rgba(201,168,76,.22);
+  padding: 6px 8px; border-radius: 999px;
+}
+.preview-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 19;
+  object-fit: cover;
+  background: #0b0b0b;
+}
+
+body.modal-open { overflow: hidden; }
+
+/* CERTIFICATES */
+#certificates {}
+.exp-list { display: flex; flex-direction: column; gap: 0; max-width: 760px; }
+.exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+.exp-item:first-child { border-top: 1px solid var(--border); }
+.exp-year { font-size: 12px; color: var(--muted); font-weight: 400; padding-top: 3px; }
+.exp-role { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 2px; letter-spacing: -.01em; }
+.exp-org { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.exp-desc { font-size: 13px; line-height: 1.7; color: rgba(232,232,232,.5); font-weight: 300; }
+.cert-link { display: block; text-decoration: none; color: inherit; }
+.cert-card {
+  position: relative;
+  background: linear-gradient(180deg, #f5f5f2 0%, #ecebe7 100%);
+  color: #111;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  padding: 20px 22px;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 18px 48px rgba(0,0,0,.18);
+}
+.cert-card:hover { transform: translateY(-2px); box-shadow: 0 22px 58px rgba(0,0,0,.22); }
+.cert-card::after {
+  content: 'U';
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  font-size: 180px;
+  line-height: .9;
+  color: rgba(255,255,255,.28);
+  font-weight: 500;
+  pointer-events: none;
+}
+.cert-topline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.cert-mini-label {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #123a97;
+}
+.cert-date-pill {
+  font-size: 12px;
+  color: rgba(17,17,17,.64);
+  border: 1px solid rgba(17,17,17,.12);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: rgba(255,255,255,.45);
+}
+.cert-body,
+.cert-footer { position: relative; z-index: 1; }
+.cert-verify {
+  font-size: 11px;
+  color: rgba(17,17,17,.72);
+  margin-bottom: 8px;
+}
+.cert-name {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.cert-award {
+  font-size: 11px;
+  color: rgba(17,17,17,.55);
+  margin-bottom: 4px;
+}
+.cert-recipient {
+  font-size: 20px;
+  line-height: 1.05;
+  color: #123a97;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.cert-issued {
+  font-size: 12px;
+  color: rgba(17,17,17,.7);
+}
+.cert-footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.cert-brand {
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: .12em;
+}
+.cert-brand-note {
+  margin-top: 6px;
+  font-size: 10px;
+  color: rgba(17,17,17,.62);
+}
+.cert-open {
+  font-size: 11px;
+  color: rgba(17,17,17,.8);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.certificate-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(6,6,6,.76);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.certificate-preview.is-open { opacity: 1; pointer-events: auto; }
+.certificate-panel {
+  position: relative;
+  width: min(1180px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #f5f5f2 0%, #ecebe7 100%);
+  color: #111;
+  border-radius: 34px;
+  border: 10px solid #1c2168;
+  padding: 28px;
+  box-shadow: 0 30px 100px rgba(0,0,0,.38);
+}
+.certificate-panel::after {
+  content: 'U';
+  position: absolute;
+  inset: 48px 0 auto 0;
+  text-align: center;
+  font-size: min(48vw, 540px);
+  line-height: .9;
+  color: rgba(255,255,255,.36);
+  font-weight: 500;
+  pointer-events: none;
+}
+.certificate-close {
+  position: sticky;
+  top: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(17,17,17,.16);
+  background: rgba(255,255,255,.82);
+  color: #111;
+  cursor: pointer;
+  z-index: 3;
+}
+.certificate-head,
+.certificate-main,
+.certificate-bottom { position: relative; z-index: 1; }
+.certificate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 4px 0 56px;
+  padding-right: 56px;
+}
+.certificate-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 11px;
+  color: rgba(17,17,17,.58);
+}
+.certificate-main { padding: 26px 0 86px; }
+.certificate-kicker {
+  font-size: 18px;
+  color: rgba(17,17,17,.74);
+  margin-bottom: 14px;
+}
+.certificate-title {
+  font-size: clamp(34px, 5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  font-weight: 600;
+  max-width: 900px;
+  margin-bottom: 110px;
+}
+.certificate-awarded {
+  font-size: 12px;
+  color: rgba(17,17,17,.55);
+  margin-bottom: 10px;
+}
+.certificate-recipient {
+  font-size: clamp(28px, 3vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  color: #123a97;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.certificate-date {
+  font-size: 22px;
+  color: rgba(17,17,17,.78);
+}
+.certificate-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.certificate-issuer {
+  font-size: 34px;
+  letter-spacing: .14em;
+}
+.certificate-meta {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(17,17,17,.62);
+  line-height: 1.6;
+}
+.certificate-signature {
+  text-align: right;
+  font-size: 42px;
+  line-height: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+.certificate-signoff {
+  margin-top: 12px;
+  font-size: 12px;
+  color: rgba(17,17,17,.72);
+}
+
+/* CONTACT */
+#contact { background: var(--surface); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-links { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+.contact-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+  text-decoration: none; transition: opacity .15s;
+}
+.contact-link:first-child { border-top: 1px solid var(--border); }
+.contact-link:hover { opacity: .7; }
+.contact-link-left { display: flex; flex-direction: column; gap: 2px; }
+.contact-link-key { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.contact-link-val { font-size: 14px; color: var(--text); font-weight: 400; }
+.contact-link-arrow { font-size: 16px; color: var(--muted); }
+
+.contact-right h3 { font-size: 20px; font-weight: 400; letter-spacing: -.01em; margin-bottom: 6px; }
+.contact-right p { font-size: 14px; color: var(--muted); font-weight: 300; margin-bottom: 32px; line-height: 1.6; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+.field input, .field textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 11px 14px; font-size: 14px;
+  color: var(--text); font-family: var(--font); font-weight: 300;
+  outline: none; resize: vertical; transition: border-color .15s;
+}
+.field input:focus, .field textarea:focus { border-color: #444; }
+.field textarea { min-height: 90px; }
+.form-submit {
+  width: 100%; background: var(--accent); color: #0c0c0c;
+  border: none; border-radius: 6px; padding: 13px;
+  font-size: 13px; font-weight: 600; font-family: var(--font);
+  cursor: pointer; transition: opacity .15s; margin-top: 4px;
+}
+.form-submit:hover { opacity: .85; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border); padding: 24px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-size: 12px; color: var(--muted); }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links, .nav-hire { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .hero { padding: 88px 20px 48px; }
+  h1 { font-size: 44px; }
+  .hero-card { display: none; }
+  section { padding: 64px 20px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .skills-list, .projects-grid { grid-template-columns: 1fr; }
+  .project-card { border-right: none; border-bottom: 1px solid var(--border); }
+  .project-card:last-child { border-bottom: none; }
+  .project-preview { padding: 16px; }
+  .project-preview-panel { padding: 18px; border-radius: 18px; }
+  .project-preview-top { flex-direction: column; align-items: stretch; }
+  .preview-title { font-size: 24px; }
+  .preview-gallery { grid-template-columns: 1fr; }
+  .cert-card { padding: 18px; border-radius: 18px; }
+  .cert-topline { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
+  .cert-card::after { font-size: 150px; right: 12px; top: 36px; }
+  .cert-name { font-size: 24px; }
+  .cert-recipient { font-size: 18px; }
+  .cert-footer { flex-direction: column; align-items: flex-start; margin-top: 32px; }
+  .certificate-preview { padding: 12px; }
+  .certificate-panel { padding: 18px; border-width: 6px; border-radius: 24px; }
+  .certificate-head { padding-right: 0; margin-bottom: 28px; }
+  .certificate-main { padding: 12px 0 42px; }
+  .certificate-title { margin-bottom: 48px; }
+  .certificate-date { font-size: 18px; }
+  .certificate-bottom { flex-direction: column; align-items: flex-start; }
+  .certificate-signature { font-size: 32px; text-align: left; }
+  .exp-item { grid-template-columns: 1fr; gap: 8px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  footer { flex-direction: column; gap: 12px; }
+}
 </style>
 </head>
 <body>
 
-<div id="cur" aria-hidden="true"></div>
+<nav>
+  <a class="logo" href="#">Bikat Tilahun</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <a class="nav-hire" href="#contact">Hire me</a>
+</nav>
 
-<!-- Mobile nav -->
-<div id="mob" role="dialog" aria-modal="true" aria-label="Navigation">
-  <button class="mc ib" id="mcl" aria-label="Close menu"><i class="ti ti-x"></i></button>
+<div class="mobile-nav" id="mobileNav">
   <a href="#about">About</a>
-  <a href="#projects">Projects</a>
   <a href="#skills">Skills</a>
-  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#certificates">Certificates</a>
   <a href="#contact">Contact</a>
 </div>
 
-<!-- Nav -->
-<nav id="nav" aria-label="Site navigation">
-  <span class="nm" aria-label="Bikat Tilahun">B.T.</span>
-  <div class="nl">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <div class="na">
-    <button class="ib" id="thb" aria-label="Toggle theme"><i class="ti ti-sun" id="thic"></i></button>
-    <button class="ib" id="hbg" aria-label="Open menu"><i class="ti ti-menu-2"></i></button>
-  </div>
-</nav>
+<div class="hero">
+  <div class="hero-img-fallback"></div>
+  <div class="hero-img" style="background-image: url('photo_2026-03-14_08-12-11.jpg')"></div>
 
-<!-- HERO -->
-<section id="hero" aria-labelledby="hname">
-  <div class="hbg" aria-hidden="true"></div>
-
-  <div class="hc">
-    <div class="hc-left">
-      <h1 class="hn" id="hname">Bikat<br>Tilahun</h1>
-      <p class="htag">Mobile application developer building scalable systems and intelligent workflows.</p>
-      <div class="hbot">
-        <span class="hloc"><i class="ti ti-map-pin" aria-hidden="true"></i> Addis Ababa Ethiopia</span>
-      </div>
-    </div>
-    <div class="hc-photo">
-      <img src="photo_2026-03-14_08-12-11.jpg" alt="Bikat Tilahun" loading="eager">
+  <div class="hero-body">
+    <p class="hero-label">Mobile Developer · Addis Ababa</p>
+    <h1>Built on code.<br><em>Designed for</em><br><em>people.</em></h1>
+    <p class="hero-desc">Flutter and React Native engineer. I build apps that are fast, offline-capable, and actually pleasant to use.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#projects">See my work</a>
+      <a class="btn-ghost" href="Bikat_Tilahun_mobile_cv.pdf" target="_blank">Download CV →</a>
     </div>
   </div>
 
-  <div class="smw" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" aria-label="Scroll down">
-    <div class="sm"><div class="swh"></div></div>
-    <span class="stx">Scroll to explore</span>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" aria-labelledby="atit">
-  <div class="sw"><div class="si">
-    <div class="sh2"><h2 class="st" id="atit">Background</h2></div>
-    <div class="ag">
-      <div class="at sl2">
-        <p>Mobile application developer building scalable systems. I design software for performance and reliability from encrypted local storage to offline capable applications.</p>
-        <p>Based in Addis Ababa. I design mobile interfaces using Flutter and React Native. I build backend REST APIs and manage database schemas. I also develop automated bots and data scraping tools to accelerate internal pipelines.</p>
-        <p>Pursuing a BSc in Computer Science at St Mary University. I focus on frontend performance and backend infrastructure.</p>
-      </div>
-      <div class="dc2 sr2">
-        <div class="dg"><span class="dl">Mobile</span><div class="dt"><span class="tg pro">Flutter</span><span class="tg pro">React Native</span><span class="tg pro">Dart</span><span class="tg">Android</span><span class="tg">Java</span><span class="tg">UI UX</span></div></div>
-        <div class="dg"><span class="dl">Web</span><div class="dt"><span class="tg pro">React</span><span class="tg pro">Node JS</span><span class="tg">JavaScript</span><span class="tg">REST APIs</span></div></div>
-        <div class="dg"><span class="dl">Data</span><div class="dt"><span class="tg pro">PostgreSQL</span><span class="tg pro">MySQL</span><span class="tg">Local DB</span><span class="tg">Offline</span></div></div>
-        <div class="dg"><span class="dl">Infrastructure</span><div class="dt"><span class="tg">Git</span><span class="tg">Hosting</span><span class="tg">Automation</span><span class="tg">Scraping</span></div></div>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" aria-labelledby="ptit">
-  <div class="sw"><div class="si">
-    <div class="sh2"><h2 class="st" id="ptit">Selected Work</h2></div>
-    
-    <div class="pg-nav fu">
-      <button class="pn-btn" id="p-prev" aria-label="Previous Project"><i class="ti ti-chevron-left"></i></button>
-      <button class="pn-btn" id="p-next" aria-label="Next Project"><i class="ti ti-chevron-right"></i></button>
-    </div>
-
-    <div class="pw fu">
-      <div class="pg-scroll" id="pgrid">
-
-        <article class="pc" onclick="openModal('spensy')" role="button" aria-label="View Spensy project">
-          <div class="pc-logo" aria-hidden="true"><i class="ti ti-wallet"></i></div>
-          <div class="fc">
-            <div>
-              <h3 class="ct2">Spensy</h3>
-              <p class="cd">Mobile budgeting application. Features interactive expense tracking dashboards and fully encrypted local storage. Keeps financial data private.</p>
-              <div class="sr"><span class="stk">Flutter</span><span class="stk">Dart</span><span class="stk">SQLite</span></div>
-            </div>
-            <div class="cf"><span class="rp">Lead Developer</span><span class="vl">Screenshots <i class="ti ti-arrow-right"></i></span></div>
-          </div>
-        </article>
-
-        <article class="pc" onclick="openModal('retrace')" role="button" aria-label="View ReTrace project">
-          <div class="pc-logo" aria-hidden="true"><i class="ti ti-recycle"></i></div>
-          <div class="fc">
-            <div>
-              <h3 class="ct2">ReTrace</h3>
-              <p class="cd">Circular hardware engine. Offline capable application. Uses native hardware diagnostics and spatial databases to repurpose electronics.</p>
-              <div class="sr"><span class="stk">Flutter</span><span class="stk">Spatial DB</span><span class="stk">Hardware APIs</span></div>
-            </div>
-            <div class="cf"><span class="rp">Full Stack</span><span class="vl">Screenshots <i class="ti ti-arrow-right"></i></span></div>
-          </div>
-        </article>
-
-        <article class="pc" onclick="openModal('tagsnap')" role="button" aria-label="View TagSnap project">
-          <div class="pc-logo" aria-hidden="true"><i class="ti ti-camera"></i></div>
-          <div class="fc">
-            <div>
-              <h3 class="ct2">TagSnap</h3>
-              <p class="cd">Estate sale management app. Integrates cloud based vision models. Scans catalogs and estimates values for items instantly.</p>
-              <div class="sr"><span class="stk">React Native</span><span class="stk">Vision Models</span><span class="stk">Node JS</span></div>
-            </div>
-            <div class="cf"><span class="rp">Mobile Engineer</span><span class="vl">Screenshots <i class="ti ti-arrow-right"></i></span></div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" aria-labelledby="sktit">
-  <div class="sw"><div class="si">
-    <div class="sh2"><h2 class="st" id="sktit">Technical Domain</h2></div>
-    <div class="sg" id="sgrid" role="list" aria-label="Skills periodic table"></div>
-    <div class="leg" aria-hidden="true">
-      <div class="li2"><span class="ld fe"></span>Mobile UI</div>
-      <div class="li2"><span class="ld be"></span>Backend</div>
-      <div class="li2"><span class="ld db"></span>Data</div>
-      <div class="li2"><span class="ld inf"></span>Infrastructure</div>
-    </div>
-  </div></div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" aria-labelledby="extit">
-  <div class="sw"><div class="si">
-    <div class="sh2"><h2 class="st" id="extit">Chronology</h2></div>
-    <div class="tl" role="list">
-
-      <div class="te act" role="listitem">
-        <div class="tnd" aria-hidden="true"></div>
-        <div class="td">2025 to 2026</div>
-        <div class="tc">Gravity Technology</div>
-        <div class="tr">Application Development</div>
-        <p class="ti2">Developed high performance mobile applications. Optimized client side performance across iOS and Android platforms. Created automated scripts bots and data scraping tools to streamline operations.</p>
-      </div>
-
-      <div class="te" role="listitem">
-        <div class="tnd" aria-hidden="true"></div>
-        <div class="td">2025 to 2025</div>
-        <div class="tc">Gravity Technology</div>
-        <div class="tr">Hosting DevOps</div>
-        <p class="ti2">Deployed and hosted applications on production servers. Ensured uptime and reliability. Monitored system performance and resolved issues to optimize stability. Managed version control.</p>
-      </div>
-
-      <div class="te" role="listitem">
-        <div class="tnd" aria-hidden="true"></div>
-        <div class="td">2025 to 2025</div>
-        <div class="tc">Gravity Technology</div>
-        <div class="tr">Web Development</div>
-        <p class="ti2">Developed designed and maintained modern web applications. Wrote clean and maintainable code. Built robust REST APIs and managed backend database schemas.</p>
-      </div>
-
-      <div class="te" role="listitem">
-        <div class="tnd" aria-hidden="true"></div>
-        <div class="td">2022 to 2026</div>
-        <div class="tc">St Mary University</div>
-        <div class="tr">BSc in Computer Science</div>
-        <p class="ti2">Pursuing a Bachelor of Science in Computer Science in Addis Ababa. Focuses on software engineering principles algorithms and full stack development. Expected graduation in May 2026.</p>
-      </div>
-
-    </div>
-  </div></div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" aria-labelledby="cotit">
-  <div class="sw"><div class="si">
-    <div class="sh2"><h2 class="st" id="cotit">Reach Out</h2></div>
-    <ul class="cl fu" id="clist">
-      <li><a href="https://github.com/Bikat1995" class="ci2" target="_blank" rel="noopener noreferrer">
-        <div class="cic"><i class="ti ti-brand-github" aria-hidden="true"></i></div>
-        <span class="cp">GitHub</span><span class="ch">github.com/Bikat1995</span>
-        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
-      </a></li>
-      <li><a href="https://linkedin.com/in/bikat-tilahun-b6044940b" class="ci2" target="_blank" rel="noopener noreferrer">
-        <div class="cic"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></div>
-        <span class="cp">LinkedIn</span><span class="ch">linkedin.com/in/bikat-tilahun-b6044940b</span>
-        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
-      </a></li>
-      <li><a href="mailto:bikattilahunassefa@gmail.com" class="ci2">
-        <div class="cic"><i class="ti ti-mail" aria-hidden="true"></i></div>
-        <span class="cp">Email</span><span class="ch">bikattilahunassefa@gmail.com</span>
-        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
-      </a></li>
-      <li><a href="tel:+251969485212" class="ci2">
-        <div class="cic"><i class="ti ti-phone" aria-hidden="true"></i></div>
-        <span class="cp">Phone</span><span class="ch">+251 969 48 52 12</span>
-        <i class="ti ti-arrow-up-right ca" aria-hidden="true"></i>
-      </a></li>
-      <li><a href="Bikat_Tilahun_mobile_cv.pdf" class="ci2" target="_blank" rel="noopener noreferrer">
-        <div class="cic"><i class="ti ti-file-cv" aria-hidden="true"></i></div>
-        <span class="cp">Curriculum Vitae</span><span class="ch">View or download my CV</span>
-        <i class="ti ti-download ca" aria-hidden="true"></i>
-      </a></li>
-    </ul>
-  </div></div>
-</section>
-
-<!-- MODAL -->
-<div id="modal" class="modal" aria-hidden="true">
-  <div class="modal-bg" onclick="closeModal()"></div>
-  <div class="modal-content">
-    <button class="modal-close" aria-label="Close modal" onclick="closeModal()"><i class="ti ti-x"></i></button>
-    <div id="modal-body"></div>
+  <div class="hero-card">
+    <span class="card-badge">Latest</span>
+    <p class="card-meta">Featured project</p>
+    <p class="card-title">Spensy</p>
+    <p class="card-sub">Mobile budgeting · Flutter</p>
+    <a class="card-link" href="#projects">View project →</a>
   </div>
 </div>
 
+<section id="about">
+  <p class="section-label">About</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Mobile application developer building <strong>scalable, reliable software</strong>. I work across the full mobile stack, from pixel-perfect UI to encrypted local databases and REST APIs.</p>
+      <p>Based in Addis Ababa. I build production mobile and web applications, along with automation tools, bots, and data pipelines that cut down repetitive work.</p>
+      <p>Finishing a <strong>BSc in Computer Science</strong> at St Mary University in 2026. I care about software that works offline, handles data responsibly, and holds up under real use.</p>
+    </div>
+    <div>
+      <div class="fact-list">
+        <div class="fact-row">
+          <span class="fact-key">Location</span>
+          <span class="fact-val">Addis Ababa, Ethiopia</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Education</span>
+          <span class="fact-val">BSc CS · St Mary University</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Graduation</span>
+          <span class="fact-val">2026</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-key">Platforms</span>
+          <span class="fact-val">iOS · Android · Web</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div>
+      <p class="section-label">Skills</p>
+      <h2>The stack.</h2>
+    </div>
+  </div>
+  <div class="skills-list">
+    <div class="skill-row">
+      <span class="skill-name">Mobile</span>
+      <span class="skill-items">Flutter, Dart, React Native, Android, Java</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Web</span>
+      <span class="skill-items">React, Node.js, JavaScript, REST APIs</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Databases</span>
+      <span class="skill-items">PostgreSQL, MySQL, SQLite, Local/offline DB</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Security</span>
+      <span class="skill-items">AES-256, encrypted storage, secure local DB</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Tooling</span>
+      <span class="skill-items">Git, hosting, DevOps, automation, scraping</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Design</span>
+      <span class="skill-items">UI/UX, Figma, component systems</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <div>
+      <p class="section-label">Work</p>
+      <h2>Selected projects.</h2>
+    </div>
+    <a class="link-quiet" href="https://github.com/Bikat1995" target="_blank">GitHub →</a>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <p class="project-num">01</p>
+      <p class="project-name">Spensy</p>
+      <p class="project-desc">Mobile budgeting app with interactive expense dashboards and fully encrypted local storage. Financial data stays on-device, always.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Flutter</span>
+        <span class="stack-tag">Dart</span>
+        <span class="stack-tag">SQLite</span>
+        <span class="stack-tag">AES-256</span>
+      </div>
+      <button class="project-cta" type="button" data-project="spensy">View project <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="project-card">
+      <p class="project-num">02</p>
+      <p class="project-name">ReTrace</p>
+      <p class="project-desc">Circular hardware engine. Offline-capable app using native diagnostics and spatial databases to map and repurpose electronics.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Flutter</span>
+        <span class="stack-tag">Spatial DB</span>
+        <span class="stack-tag">Offline-first</span>
+      </div>
+      <button class="project-cta" type="button" data-project="retrace">View project <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="project-card">
+      <p class="project-num">03</p>
+      <p class="project-name">TagSnap</p>
+      <p class="project-desc">Estate sale app with cloud vision models. Scans catalogs and estimates item values instantly using AI-powered image recognition.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React Native</span>
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Vision AI</span>
+      </div>
+      <button class="project-cta" type="button" data-project="tagsnap">View project <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<div class="project-preview" id="projectPreview" aria-hidden="true">
+  <div class="project-preview-panel" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="project-preview-top">
+      <div>
+        <span class="preview-kicker" id="previewKicker">App screenshots</span>
+        <h3 class="preview-title" id="previewTitle">Project preview</h3>
+        <p class="preview-subtitle" id="previewSubtitle">A closer look at the app screens.</p>
+      </div>
+      <button class="preview-close" type="button" id="previewClose" aria-label="Close project preview">×</button>
+    </div>
+    <div class="preview-gallery" id="previewGallery"></div>
+  </div>
+</div>
+
+<section id="certificates">
+  <div class="section-head">
+    <div>
+      <p class="section-label">Certificates</p>
+      <h2>Professional certificates.</h2>
+    </div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item">
+      <span class="exp-year">Udacity</span>
+      <div>
+        <a class="cert-link" href="#" id="certificateTeaser">
+          <article class="cert-card">
+            <div class="cert-topline">
+              <span class="cert-mini-label">Verified certificate</span>
+              <span class="cert-date-pill">Issued September 9, 2024</span>
+            </div>
+            <div class="cert-body">
+              <p class="cert-verify">Nanodegree program completion</p>
+              <h3 class="cert-name">Android Developer Fundamentals</h3>
+              <p class="cert-award">Awarded to</p>
+              <p class="cert-recipient">Bikat Tilahun</p>
+              <p class="cert-issued">Tap to view certificate</p>
+            </div>
+            <div class="cert-footer">
+              <div>
+                <p class="cert-brand">UDACITY</p>
+                <p class="cert-brand-note">Part of Accenture</p>
+              </div>
+              <span class="cert-open">Open certificate view ↗</span>
+            </div>
+          </article>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="certificate-preview" id="certificatePreview" aria-hidden="true">
+  <div class="certificate-panel" role="dialog" aria-modal="true" aria-labelledby="certificatePreviewTitle">
+    <button class="certificate-close" type="button" id="certificatePreviewClose" aria-label="Close certificate preview">×</button>
+    <div class="certificate-head">
+      <div class="certificate-logos">
+        <span>Arab Academy</span>
+        <span>ASU/UTD</span>
+        <span>Future Skills</span>
+        <span>MET</span>
+      </div>
+    </div>
+    <div class="certificate-main">
+      <p class="certificate-kicker">Verified Certificate Of Nanodegree Program Completion</p>
+      <h3 class="certificate-title" id="certificatePreviewTitle">Android Developer Fundamentals</h3>
+      <p class="certificate-awarded">Awarded to</p>
+      <p class="certificate-recipient">Bikat Tilahun</p>
+      <p class="certificate-date">September 9, 2024</p>
+    </div>
+    <div class="certificate-bottom">
+      <div>
+        <p class="certificate-issuer">UDACITY</p>
+        <p class="certificate-meta">Part of Accenture</p>
+        <p class="certificate-meta">Udacity has confirmed participation in this program.</p>
+      </div>
+      <div>
+        <p class="certificate-signature">Kai Roemmelt</p>
+        <p class="certificate-signoff">CEO, Udacity</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-grid">
+    <div>
+      <h2>Let's work<br>together.</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:bikattilahunassefa@gmail.com">
+          <div class="contact-link-left">
+            <span class="contact-link-key">Email</span>
+            <span class="contact-link-val">bikattilahunassefa@gmail.com</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="tel:+251969485212">
+          <div class="contact-link-left">
+            <span class="contact-link-key">Phone</span>
+            <span class="contact-link-val">+251 969 48 52 12</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://github.com/Bikat1995" target="_blank">
+          <div class="contact-link-left">
+            <span class="contact-link-key">GitHub</span>
+            <span class="contact-link-val">github.com/Bikat1995</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/bikat-tilahun-b6044940b" target="_blank">
+          <div class="contact-link-left">
+            <span class="contact-link-key">LinkedIn</span>
+            <span class="contact-link-val">bikat-tilahun</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="Bikat_Tilahun_mobile_cv.pdf" target="_blank">
+          <div class="contact-link-left">
+            <span class="contact-link-key">CV</span>
+            <span class="contact-link-val">View or download</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>Send a message</h3>
+      <p>Usually reply within 24 hours.</p>
+      <div class="field">
+        <label>Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="field">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project…"></textarea>
+      </div>
+      <button class="form-submit" onclick="window.location='mailto:bikattilahunassefa@gmail.com'">Send message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Bikat Tilahun</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
 <script>
-'use strict';
-
-/* ── THEME ── */
-const html=document.documentElement,thb=document.getElementById('thb'),thic=document.getElementById('thic');
-function applyTheme(t){html.setAttribute('data-theme',t);thic.className=t==='dark'?'ti ti-moon':'ti ti-sun'}
-const stored=localStorage.getItem('theme');
-applyTheme(stored||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-thb.addEventListener('click',()=>{const n=html.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(n);localStorage.setItem('theme',n)});
-window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{if(!localStorage.getItem('theme'))applyTheme(e.matches?'dark':'light')});
-
-/* ── NAV ── */
-const nav=document.getElementById('nav'),hero=document.getElementById('hero');
-window.addEventListener('scroll',()=>nav.classList.toggle('vis',window.scrollY>hero.offsetHeight*.55),{passive:true});
-
-/* ── MOBILE NAV ── */
-const mob=document.getElementById('mob'),hbg=document.getElementById('hbg'),mcl=document.getElementById('mcl');
-hbg.addEventListener('click',()=>{if(mob.classList.contains('op')){closeMob();}else{mob.classList.add('op');document.body.style.overflow='hidden';}});
-function closeMob(){mob.classList.remove('op');document.body.style.overflow=''}
-mcl.addEventListener('click',closeMob);
-mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMob));
-
-/* ── CURSOR ── */
-const cur=document.getElementById('cur');
-if(window.matchMedia('(hover:hover)').matches){
-  let mx=-100,my=-100,cx=-100,cy=-100;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-  document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.sc,.pc,[role="button"],.pn-btn'))cur.classList.add('hv')});
-  document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.sc,.pc,[role="button"],.pn-btn'))cur.classList.remove('hv')});
-  (function loop(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(loop)})();
-}
-
-/* ── MODAL SYSTEM ── */
-const projectData = {
+const projectPreviews = {
   spensy: {
     title: 'Spensy',
-    icon: 'ti-wallet',
-    desc: 'Mobile budgeting application with encrypted local storage and interactive expense tracking dashboards. Keeps financial data completely private with fluid 60fps animations.',
-    images: [
-      { src: 'Spensy/photo_2026-06-22_12-18-51.jpg', name: 'Dashboard' },
-      { src: 'Spensy/photo_2026-06-22_12-17-39.jpg', name: 'Expenses List' },
-      { src: 'Spensy/photo_2026-06-22_12-23-09.jpg', name: 'Add Transaction' },
-      { src: 'Spensy/photo_2026-06-22_12-19-36.jpg', name: 'Breakdown' },
-      { src: 'Spensy/photo_2026-06-22_12-19-45.jpg', name: 'Settings' }
+    subtitle: 'Ordered by the actual app flow, starting from home and moving across the main tabs.',
+    shots: [
+      { label: 'Home', src: 'Spensy/photo_2026-06-22_12-18-51.jpg' },
+      { label: 'Expenses', src: 'Spensy/photo_2026-06-22_12-17-39.jpg' },
+      { label: 'Add transaction', src: 'Spensy/photo_2026-06-22_12-23-09.jpg' },
+      { label: 'Analytics', src: 'Spensy/photo_2026-06-22_12-19-36.jpg' },
+      { label: 'Profile', src: 'Spensy/photo_2026-06-22_12-19-45.jpg' }
     ]
   },
   retrace: {
     title: 'ReTrace',
-    icon: 'ti-recycle',
-    desc: 'Circular hardware engine application utilizing native hardware diagnostics and spatial databases to repurpose electronics. Offline capable with background sync.',
-    images: [
-      { src: 'ReTrace/photo_2026-06-22_12-20-27.jpg', name: 'Find Device' },
-      { src: 'ReTrace/photo_2026-06-22_12-17-38.jpg', name: 'Secure Wipe' },
-      { src: 'ReTrace/photo_2026-06-22_12-17-37 (2).jpg', name: 'Receiver Map' },
-      { src: 'ReTrace/photo_2026-06-22_12-17-34.jpg', name: 'Impact Metrics' },
-      { src: 'ReTrace/photo_2026-06-22_12-17-37.jpg', name: 'Community Hubs' },
-      { src: 'ReTrace/photo_2026-06-22_12-17-36.jpg', name: 'Security' }
+    subtitle: 'Ordered by the bottom navigation from home through the remaining core tabs.',
+    shots: [
+      { label: 'Home', src: 'ReTrace/photo_2026-06-22_12-20-27.jpg' },
+      { label: 'Security', src: 'ReTrace/photo_2026-06-22_12-17-38.jpg' },
+      { label: 'Community', src: 'ReTrace/photo_2026-06-22_12-17-37.jpg' },
+      { label: 'Impact', src: 'ReTrace/photo_2026-06-22_12-17-34.jpg' },
+      { label: 'Network map', src: 'ReTrace/photo_2026-06-22_12-17-37 (2).jpg' },
+      { label: 'Settings', src: 'ReTrace/photo_2026-06-22_12-17-36.jpg' }
     ]
   },
   tagsnap: {
     title: 'TagSnap',
-    icon: 'ti-camera',
-    desc: 'Estate sale management app built on React Native. Instantly scans catalogs and estimates values for items using integrated cloud based vision models.',
-    images: [
-      { src: 'TagSnap/photo_2_2026-06-22_14-17-23.jpg', name: 'Active Estates' },
-      { src: 'TagSnap/photo_5_2026-06-22_14-17-23.jpg', name: 'Scanner' },
-      { src: 'TagSnap/photo_4_2026-06-22_14-17-23.jpg', name: 'Catalog' },
-      { src: 'TagSnap/photo_3_2026-06-22_14-17-23.jpg', name: 'Reports' },
-      { src: 'TagSnap/photo_6_2026-06-22_14-17-23.jpg', name: 'Settings' },
-      { src: 'TagSnap/photo_1_2026-06-22_14-17-23.jpg', name: 'Preferences' }
+    subtitle: 'Uses every screenshot from the root folder, arranged by tab order and then the related settings view.',
+    shots: [
+      { label: 'Estates', src: 'TagSnap/photo_2_2026-06-22_14-17-23.jpg' },
+      { label: 'Scan', src: 'TagSnap/photo_5_2026-06-22_14-17-23.jpg' },
+      { label: 'Catalog', src: 'TagSnap/photo_4_2026-06-22_14-17-23.jpg' },
+      { label: 'Reports', src: 'TagSnap/photo_3_2026-06-22_14-17-23.jpg' },
+      { label: 'Settings', src: 'TagSnap/photo_6_2026-06-22_14-17-23.jpg' },
+      { label: 'Preferences', src: 'TagSnap/photo_1_2026-06-22_14-17-23.jpg' }
     ]
   }
 };
 
-const modal = document.getElementById('modal');
-const modalBody = document.getElementById('modal-body');
+const previewRoot = document.getElementById('projectPreview');
+const previewTitle = document.getElementById('previewTitle');
+const previewSubtitle = document.getElementById('previewSubtitle');
+const previewGallery = document.getElementById('previewGallery');
+const previewClose = document.getElementById('previewClose');
+const previewButtons = document.querySelectorAll('.project-cta[data-project]');
+const certificateTeaser = document.getElementById('certificateTeaser');
+const certificatePreview = document.getElementById('certificatePreview');
+const certificatePreviewClose = document.getElementById('certificatePreviewClose');
+const navToggle = document.getElementById('navToggle');
+const mobileNav = document.getElementById('mobileNav');
+const mobileNavLinks = document.querySelectorAll('#mobileNav a');
 
-function openModal(id) {
-  const data = projectData[id];
-  if(!data) return;
-  
-  let screensHtml = '';
-  if (data.images) {
-    screensHtml = data.images.map((img, i) => `
-      <div class="m-screen-img">
-        <div class="m-flow-badge">0${i+1} ${img.name}</div>
-        <img src="${img.src}" alt="${data.title} ${img.name}" loading="lazy">
-      </div>
-    `).join('');
-  } else {
-    screensHtml = data.screens.map(s => `
-      <div class="m-screen">
-        <i class="ti ti-photo"></i>
-        <span>${s}</span>
-      </div>
-    `).join('');
+function renderProjectPreview(projectKey) {
+  const project = projectPreviews[projectKey];
+  if (!project) return;
+
+  previewTitle.textContent = project.title;
+  previewSubtitle.textContent = project.subtitle;
+  previewGallery.innerHTML = project.shots.map((shot) => `
+    <figure class="preview-shot">
+      <span class="preview-shot-label">${shot.label}</span>
+      <img src="${shot.src}" alt="${project.title} ${shot.label}">
+    </figure>
+  `).join('');
+}
+
+function openProjectPreview(projectKey) {
+  renderProjectPreview(projectKey);
+  previewRoot.classList.add('is-open');
+  previewRoot.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+
+function closeProjectPreview() {
+  previewRoot.classList.remove('is-open');
+  previewRoot.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+
+previewButtons.forEach((button) => {
+  button.addEventListener('click', () => openProjectPreview(button.dataset.project));
+});
+
+previewClose.addEventListener('click', closeProjectPreview);
+
+previewRoot.addEventListener('click', (event) => {
+  if (event.target === previewRoot) closeProjectPreview();
+});
+
+function openCertificatePreview() {
+  certificatePreview.classList.add('is-open');
+  certificatePreview.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+}
+
+function closeCertificatePreview() {
+  certificatePreview.classList.remove('is-open');
+  certificatePreview.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
+
+function openMobileNav() {
+  mobileNav.classList.add('is-open');
+  navToggle.setAttribute('aria-expanded', 'true');
+  navToggle.setAttribute('aria-label', 'Close menu');
+  document.body.classList.add('nav-open');
+}
+
+function closeMobileNav() {
+  mobileNav.classList.remove('is-open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', 'Open menu');
+  document.body.classList.remove('nav-open');
+}
+
+certificateTeaser.addEventListener('click', (event) => {
+  event.preventDefault();
+  openCertificatePreview();
+});
+
+certificatePreviewClose.addEventListener('click', closeCertificatePreview);
+
+certificatePreview.addEventListener('click', (event) => {
+  if (event.target === certificatePreview) closeCertificatePreview();
+});
+
+navToggle.addEventListener('click', () => {
+  if (mobileNav.classList.contains('is-open')) {
+    closeMobileNav();
+    return;
   }
 
-  modalBody.innerHTML = `
-    <h3 class="m-title"><i class="ti ${data.icon}"></i> ${data.title}</h3>
-    <p class="m-desc">${data.desc}</p>
-    <div class="m-screens">${screensHtml}</div>
-  `;
-  
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal() {
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-// Close modal on escape key
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  openMobileNav();
 });
 
-/* ── HORIZONTAL SCROLL ── */
-const pgScroll = document.getElementById('pgrid');
-const pPrev = document.getElementById('p-prev');
-const pNext = document.getElementById('p-next');
-
-if (pPrev && pNext && pgScroll) {
-  pPrev.addEventListener('click', () => {
-    pgScroll.scrollBy({ left: -pgScroll.clientWidth, behavior: 'smooth' });
-  });
-  pNext.addEventListener('click', () => {
-    pgScroll.scrollBy({ left: pgScroll.clientWidth, behavior: 'smooth' });
-  });
-}
-
-/* ── SKILLS TABLE ── */
-const SKILLS=[
-  {n:'01',s:'Fl',k:'Flutter',g:'fe',t:'Cross platform Dart'},
-  {n:'02',s:'Rn',k:'React Native',g:'fe',t:'Mobile JavaScript'},
-  {n:'03',s:'Dt',k:'Dart',g:'fe',t:'Isolates Null safety'},
-  {n:'04',s:'Rc',k:'React',g:'fe',t:'Web UI State management'},
-  {n:'05',s:'An',k:'Android',g:'fe',t:'Native modules Java'},
-  {n:'06',s:'Nd',k:'Node JS',g:'be',t:'REST APIs Event loop'},
-  {n:'07',s:'Js',k:'JavaScript',g:'fe',t:'ES6 Async await'},
-  {n:'08',s:'Jv',k:'Java',g:'be',t:'OOP Native Android'},
-  {n:'09',s:'Rs',k:'REST',g:'be',t:'API design Integration'},
-  {n:'10',s:'Py',k:'Python',g:'be',t:'Automation Scraping'},
-  {n:'11',s:'Pg',k:'PostgreSQL',g:'db',t:'Relational DB Optimization'},
-  {n:'12',s:'My',k:'MySQL',g:'db',t:'Schema design Queries'},
-  {n:'13',s:'Ls',k:'Local DB',g:'db',t:'Encrypted local storage SQLite'},
-  {n:'14',s:'Of',k:'Offline',g:'db',t:'Sync strategies Local'},
-  {n:'15',s:'Gt',k:'Git',g:'inf',t:'Version control Branching'},
-  {n:'16',s:'Hs',k:'Hosting',g:'inf',t:'Deployments Uptime'},
-  {n:'17',s:'Ui',k:'UI UX',g:'fe',t:'Mobile design Animations'},
-  {n:'18',s:'Ai',k:'AI',g:'be',t:'Assisted workflows Integration'},
-];
-const sgrid=document.getElementById('sgrid');
-SKILLS.forEach(s=>{
-  const el=document.createElement('div');
-  el.className='sc';el.setAttribute('data-g',s.g);el.setAttribute('role','listitem');
-  el.setAttribute('tabindex','0');el.setAttribute('aria-label',`${s.k} ${s.t}`);
-  el.innerHTML=`<span class="sn">${s.n}</span><span class="ss">${s.s}</span><span class="sk">${s.k}</span><span class="sg2">${s.g.toUpperCase()}</span><div class="stt" role="tooltip">${s.t}</div>`;
-  sgrid.appendChild(el);
+mobileNavLinks.forEach((link) => {
+  link.addEventListener('click', closeMobileNav);
 });
 
-/* ── OBSERVERS ── */
-const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(reduced){
-  document.querySelectorAll('.sl2,.sr2,.fu,.te,.sc,.pc').forEach(el=>el.classList.add('in'));
-}else{
-  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.sl2,.sr2,.fu').forEach(el=>obs.observe(el));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && previewRoot.classList.contains('is-open')) {
+    closeProjectPreview();
+  }
 
-  // Projects stagger
-  const pobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.pc').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*65));pobs.disconnect()}})},{threshold:.05});
-  if(pgScroll)pobs.observe(pgScroll);
+  if (event.key === 'Escape' && certificatePreview.classList.contains('is-open')) {
+    closeCertificatePreview();
+  }
 
-  // Skills stagger
-  const sobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.sc').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*38));sobs.disconnect()}})},{threshold:.05});
-  if(sgrid)sobs.observe(sgrid);
-
-  // Timeline cascade
-  const tobs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.te').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*110));tobs.disconnect()}})},{threshold:.05});
-  const tl=document.querySelector('.tl');if(tl)tobs.observe(tl);
-}
+  if (event.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+    closeMobileNav();
+  }
+});
 </script>
+
 </body>
 </html>
